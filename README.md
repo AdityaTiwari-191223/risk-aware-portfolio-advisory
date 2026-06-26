@@ -1,5 +1,7 @@
 # Risk-Aware Portfolio Advisory with Investor Profiling, Black-Litterman Allocation, and Reinforcement Learning
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20943881.svg)](https://doi.org/10.5281/zenodo.20943881)
+
 Code for the paper *"Risk-Aware Portfolio Advisory with Investor Profiling, Black-Litterman Allocation, and Reinforcement Learning."*
 
 This repository links three stages that are usually studied separately:
@@ -109,8 +111,16 @@ To deploy it publicly (e.g., on Streamlit Community Cloud or a Hugging Face Spac
 
 ## Citation
 
-If you reference this work, please cite the accompanying paper (citation details to be added on publication).
+If you reference this work, please cite the archived code release:
+
+```
+Aditya Tiwari. (2026). Risk-Aware Portfolio Advisory with Investor Profiling,
+Black-Litterman Allocation, and Reinforcement Learning (v1.0.2) [Code].
+Zenodo. https://doi.org/10.5281/zenodo.20943881
+```
+
+A formal citation for the accompanying paper will be added once it is published/preprinted.
 
 ## License
 
-Add a license of your choice (e.g., MIT) before making this repository public, if you intend others to reuse the code.
+MIT License — see [LICENSE](LICENSE). You're free to use, modify, and redistribute this code with attribution.
