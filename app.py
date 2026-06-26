@@ -131,7 +131,7 @@ mcol1, mcol2, mcol3 = st.columns(3)
 with mcol1:
     momentum = st.select_slider("Recent momentum", options=[-0.03, -0.01, 0.0, 0.01, 0.03], value=0.0)
 with mcol2:
-    volatility = st.select_slider("Recent realized volatility", options=[0.02, 0.04, 0.06, 0.08, 0.10], value=0.05)
+    volatility = st.select_slider("Recent realized volatility", options=[0.02, 0.04, 0.06, 0.08, 0.10], value=0.06)
 with mcol3:
     drawdown = st.select_slider("Current drawdown from peak", options=[0.0, 0.03, 0.06, 0.10, 0.15], value=0.0)
 
