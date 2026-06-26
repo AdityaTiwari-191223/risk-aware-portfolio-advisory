@@ -12,7 +12,7 @@ This repository links three stages that are usually studied separately:
 
 A short backtest then applies the resulting average allocations to **real historical market data** (VTI, VEA, BND, VNQ, GLD, BTC-USD, SHV; Jan 2019–Apr 2026) as a partial real-world check.
 
-**Live demo:** [Streamlit app](#running-the-demo) — enter an investor profile, see the predicted risk class, compare the four allocations, and see what the trained RL policy recommends under a chosen market scenario.
+**Live demo:** [Streamlit app](https://risk-aware-portfolio-advisory-7bf3uyegwsnjynqtcdrbkf.streamlit.app/) — enter an investor profile, see the predicted risk class, compare the four allocations, and see what the trained RL policy recommends under a chosen market scenario.
 
 ---
 
