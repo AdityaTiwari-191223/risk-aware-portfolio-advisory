@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 
@@ -9,10 +10,6 @@ from sklearn.pipeline import Pipeline
 
 from train_risk_model import TARGET_COLUMN, build_preprocessor, load_dataset, select_features
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DATASET = PROJECT_ROOT / "data" / "generated" / "synthetic_investor_profiles.csv"
-OUTPUT_DIR = PROJECT_ROOT / "results" / "ablation"
 
 FEATURE_GROUPS = {
     "demographic": ["Age", "Dependents"],
@@ -58,8 +55,13 @@ def evaluate_subset(X: pd.DataFrame, y: pd.Series, label: str) -> dict:
 
 
 def main() -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    df = load_dataset(DATASET)
+    parser = argparse.ArgumentParser(description="Run feature-group ablation for investor risk profiling.")
+    parser.add_argument("--dataset", type=Path, required=True, help="Path to the investor dataset CSV.")
+    parser.add_argument("--output-dir", type=Path, required=True, help="Directory for ablation outputs.")
+    args = parser.parse_args()
+
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    df = load_dataset(args.dataset)
     X, _ = select_features(df)
     y = df[TARGET_COLUMN]
 
@@ -71,9 +73,9 @@ def main() -> None:
         experiments.append(evaluate_subset(remaining, y, f"without_{group_name}"))
 
     ablation_df = pd.DataFrame(experiments).sort_values("holdout_macro_f1", ascending=False)
-    ablation_df.to_csv(OUTPUT_DIR / "risk_model_ablation.csv", index=False)
+    ablation_df.to_csv(args.output_dir / "risk_model_ablation.csv", index=False)
 
-    with (OUTPUT_DIR / "risk_model_ablation.json").open("w", encoding="utf-8") as file:
+    with (args.output_dir / "risk_model_ablation.json").open("w", encoding="utf-8") as file:
         json.dump(ablation_df.to_dict(orient="records"), file, indent=2)
 
     print(ablation_df.to_string(index=False))

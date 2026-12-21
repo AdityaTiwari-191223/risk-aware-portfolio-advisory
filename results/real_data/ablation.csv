@@ -1,0 +1,5 @@
+experiment,n_features,cv_macro_f1
+all_features,11,0.8535996368298827
+without_demographic,5,0.6416964433436114
+without_financial,7,0.8037364310362
+without_behavioral_stated,10,0.8562335859141543

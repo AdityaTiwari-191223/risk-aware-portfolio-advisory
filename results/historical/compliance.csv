@@ -1,0 +1,13 @@
+profile,method,vol_ok,drawdown_ok,rolling_windows,rolling_share_within_limits
+Aggressive,heuristic_profile,True,True,51,0.8627450980392157
+Aggressive,mean_variance,True,True,51,0.29411764705882354
+Aggressive,black_litterman,True,True,51,0.9019607843137255
+Aggressive,risk_parity,True,True,51,0.19607843137254902
+Balanced,heuristic_profile,True,True,51,0.5882352941176471
+Balanced,mean_variance,True,True,51,1.0
+Balanced,black_litterman,True,True,51,1.0
+Balanced,risk_parity,True,True,51,0.29411764705882354
+Conservative,heuristic_profile,True,True,51,0.4117647058823529
+Conservative,mean_variance,True,True,51,1.0
+Conservative,black_litterman,True,True,51,1.0
+Conservative,risk_parity,True,True,51,1.0
