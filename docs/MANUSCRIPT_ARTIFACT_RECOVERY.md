@@ -63,17 +63,15 @@ The newer `src/suitability_advisor/rl/qlearning.py` framework contains supplemen
 
 The restored historical RL script's default was changed from 800 to 700 training episodes to match the manuscript. Its evaluation remains 180 episodes. This aligns the command default; it does not prove a fresh run will reproduce missing historical outputs exactly.
 
-### Manuscript-era reproduction commands
+### Manuscript-era reproduction runner
 
-Run from the repository root. These commands write into a separate folder so archived files and the restored Q-table are not overwritten.
+The single entry point below generates the synthetic dataset, runs profiling and feature ablation, evaluates the four portfolio baselines, and trains/evaluates the historical constrained-RL policy. All outputs are isolated under `results/manuscript_reproduction/`; it does not overwrite archived supplementary results or the restored `results/rl_trading/q_table.json`.
 
 ```bash
-python src/data_generation/generate_synthetic_investor_data.py --rows 3000 --seed 42 --output-csv data/generated/synthetic_investor_profiles.csv --output-meta data/generated/synthetic_investor_profiles_meta.json
-python src/profiling/train_risk_model.py --dataset data/generated/synthetic_investor_profiles.csv --output-dir results/manuscript_reproduction/profiling
-python src/profiling/run_ablation_study.py --dataset data/generated/synthetic_investor_profiles.csv --output-dir results/manuscript_reproduction/ablation
-python src/portfolio/portfolio_baselines.py --dataset data/generated/synthetic_investor_profiles.csv --output-dir results/manuscript_reproduction/portfolio --sample-size 300 --seed 42
-python src/rl/rl_trading_layer.py --dataset data/generated/synthetic_investor_profiles.csv --output-dir results/manuscript_reproduction/rl --episodes 700 --horizon 24 --seed 42 --sample-size 180
+python scripts/run_manuscript_reproduction.py
 ```
+
+Optional overrides are available for `--rows`, `--seed`, `--sample-size`, `--episodes`, `--horizon`, and `--output-root`. Defaults are 3,000 rows, seed 42, 300 investors, 700 training episodes, and a 24-step horizon. The RL evaluation remains 180 episodes, as defined by the historical script.
 
 The historical check requires the optional market dependency and external price retrieval. Save the exact downloaded monthly return CSV before calculating historical metrics. The statistical utility requires raw investor-, episode- and month-level inputs; seed-level CRN summaries are not substitutes.
 
