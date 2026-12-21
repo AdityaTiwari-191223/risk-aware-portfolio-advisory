@@ -330,7 +330,6 @@ def evaluate_method(df: pd.DataFrame, method_name: str, allocator) -> tuple[pd.D
     for _, row in df.iterrows():
         weights = allocator(row)
         metrics = portfolio_metrics(weights)
-        targets = aggregate_targets(row)
         records.append(
             {
                 "Risk_Profile": row["Risk_Profile"],
@@ -416,8 +415,10 @@ def main() -> None:
 
     print("Portfolio baseline summary:")
     print(combined_summary.to_string(index=False))
-    print("\nBest method by profile:")
+    print("\nBest method by target-weight distance (secondary metric):")
     print(best_by_profile.to_string(index=False))
+    print("\nBest method by band-midpoint distance (primary metric):")
+    print(best_by_primary_metric.to_string(index=False))
 
 
 if __name__ == "__main__":
