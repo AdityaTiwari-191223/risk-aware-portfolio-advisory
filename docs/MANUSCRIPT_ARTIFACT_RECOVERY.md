@@ -89,3 +89,15 @@ Until those raw observations are recovered or the historical protocols are rerun
 ### Manuscript preservation
 
 This audit is repository documentation only. The manuscript, its tables, figures, claims, and prose remain untouched.
+
+
+### Verified local reproduction results (21 December 2026)
+
+The user ran `python scripts/run_manuscript_reproduction.py` locally and then reran the portfolio experiment after the band-midpoint metric was added. The captured console output establishes:
+
+- Profiling holdout macro-F1 = **0.8098** and balanced accuracy = **0.8117**, matching the manuscript.
+- All five feature-ablation holdout macro-F1 and balanced-accuracy values match the manuscript to four decimal places.
+- Portfolio Table 5 secondary target-weight-distance winners match: aggressive / mean-variance = **0.261731**; balanced / heuristic = **0.074261**; conservative / heuristic = **0.046915**.
+- Portfolio Table 6 primary band-midpoint-distance winners match: aggressive / risk parity = **0.235814**; balanced / heuristic = **0.247413**; conservative / heuristic = **0.182168**.
+
+These are observed local-run values, recorded from the console output. The generated CSV files remain in the user's local working copy unless separately committed. This verification does not establish reproduction of the missing investor-level records, RL inference tables, historical backtest, or original 25-run robustness result.
