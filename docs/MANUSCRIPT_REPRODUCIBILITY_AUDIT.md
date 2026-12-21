@@ -43,15 +43,18 @@ The stored CSVs include investor-level statistical comparison summaries. The ful
 
 The repository contains `results/rl/legacy_original_per_seed.csv`, `legacy_original_summary.csv`, and `legacy_original_tests.csv`, plus corresponding `crn_corrected_*.csv` files. `scripts/run_rl.py` documents a 25-seed main protocol (700 training episodes, 180 evaluation episodes, 24-step horizon).
 
-A direct count from the archived per-seed CSVs gives:
-- Legacy-original run: 25 seeds, 150 method-seed rows; RL policy beats Black-Litterman on cumulative return in **9/25** seeds.
-- CRN-corrected run: 25 seeds, 150 method-seed rows; RL policy beats Black-Litterman on cumulative return in **0/25** seeds.
+The code in `src/suitability_advisor/experiments.py` defines the RL win count in `rl_seed_tests()` using `piv.idxmax(axis=1)`, where `piv` is explicitly built from the **avg_reward** column. It does not count cumulative-return wins.
+
+A direct check of the archived test CSVs gives:
+- Legacy-original: `rl_first_seeds=16`, `n_seeds=25` (wins are based on mean episode reward).
+- CRN-corrected: `rl_first_seeds=16`, `n_seeds=25` (same definition).
+- Separately, if one counts **cumulative-return** wins against Black-Litterman from the per-seed CSV, the legacy-original file gives 9/25 and the CRN-corrected file gives 0/25. This is a different metric and must not be confused with the code's `rl_first_seeds` field.
 
 The archived paired-test CSVs report:
-- Legacy-original RL vs Black-Litterman: mean difference 0.000475; Wilcoxon p=0.06670.
-- CRN-corrected RL vs Black-Litterman: mean difference 0.000475; Wilcoxon p=0.04215.
+- Legacy-original RL vs Black-Litterman: mean average-reward difference 0.00047595; Wilcoxon p=0.06670.
+- CRN-corrected RL vs Black-Litterman: mean average-reward difference 0.00047459; Wilcoxon p=0.04215.
 
-These results do **not** support a claim of 17/25 wins or p=0.045 as a general description of the current archived runs. The manuscript's exact protocol, metric, comparator, and source run must be traced before deciding whether this is a manuscript inconsistency or whether another original run exists. Do not substitute one run for another or silently change manuscript claims.
+The manuscript's stated 17/25 count and p=0.045 do not exactly match these archived results. The p-value is near the CRN-corrected result but is not identical; the win count is 16/25 in both current archived runs. The exact manuscript protocol, metric, comparator, and source run must be traced before deciding whether this is a manuscript inconsistency or whether another original run exists. Do not substitute one run for another or silently change manuscript claims.
 
 The archived Q-table evaluation separately reproduced Table 7 overall RL metrics to four decimal places (cumulative return 0.053479; Sharpe 0.499815; average reward 0.030407). This evaluates a saved policy; it does not prove the training experiment.
 
@@ -78,8 +81,8 @@ The raw monthly-return input is not bundled in the repository. The archived summ
 | Synthetic profiling / ablation | Reproduction execution and archived tables | Reproduced |
 | Synthetic portfolio allocation | Reproduction execution and archived summaries/tests | Reproduced at summary level |
 | Table 7 archived Q-table metrics | Saved Q-table evaluation matches rounded metrics | Evaluation reproduced; training not proven |
-| 25-seed RL win-count claim | Two archived 25-seed CSV sets yield 9/25 and 0/25 RL wins vs Black-Litterman | Material discrepancy; manuscript claim unresolved |
-| RL paired significance claim | Archived p-values 0.06670 (legacy) and 0.04215 (CRN-corrected) vs Black-Litterman | Run/protocol-specific; manuscript mapping unresolved |
+| 25-seed RL win-count claim | Code defines wins by avg_reward; both archived tests report 16/25. Cumulative-return wins are 9/25 (legacy) and 0/25 (CRN) | Manuscript's 17/25 remains unmatched |
+| RL paired significance claim | Archived avg_reward Wilcoxon p-values 0.06670 (legacy) and 0.04215 (CRN-corrected) vs Black-Litterman | Manuscript's p=0.045 is close to, but not identical with, CRN result; mapping unresolved |
 | RL decision policy | Profile/momentum policy summary exists | Archived summary available; full decision trace not audited |
 | RL sensitivity | Multiple 10-seed CSV sets exist | Archived sensitivity evidence; not full 25-seed reproduction |
 | Historical performance | 86-month summary and tests exist | Archived summary; raw monthly returns missing |
