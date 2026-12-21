@@ -290,17 +290,39 @@ def aggregate_targets(row: pd.Series) -> dict:
     }
 
 
-def allocation_distance(weights: np.ndarray, targets: dict) -> float:
+def suitability_distance(weights: np.ndarray, reference: dict) -> float:
+    """L1 distance over the core equity, bond and cash allocation totals.
+
+    Gold and cryptocurrency are excluded from the distance itself, as in
+    manuscript Eq. (7); their limits remain enforced by the allocation rules.
+    """
     aggregate = {
-        "equity_target": group_sum(weights, "equity"),
-        "bond_target": group_sum(weights, "bonds"),
-        "cash_target": group_sum(weights, "cash"),
+        "equity": group_sum(weights, "equity"),
+        "bonds": group_sum(weights, "bonds"),
+        "cash": group_sum(weights, "cash"),
     }
     return float(
-        abs(aggregate["equity_target"] - targets["equity_target"])
-        + abs(aggregate["bond_target"] - targets["bond_target"])
-        + abs(aggregate["cash_target"] - targets["cash_target"])
+        abs(aggregate["equity"] - reference["equity"])
+        + abs(aggregate["bonds"] - reference["bonds"])
+        + abs(aggregate["cash"] - reference["cash"])
     )
+
+
+def target_weight_reference(row: pd.Series) -> dict:
+    return {
+        "equity": float(row["Equity_Target_Weight"]),
+        "bonds": float(row["Bond_Target_Weight"]),
+        "cash": float(row["Cash_Target_Weight"]),
+    }
+
+
+def band_midpoint_reference(profile: str) -> dict:
+    bounds = PROFILE_BOUNDS[profile]
+    return {
+        "equity": sum(bounds["equity"]) / 2.0,
+        "bonds": sum(bounds["bonds"]) / 2.0,
+        "cash": sum(bounds["cash"]) / 2.0,
+    }
 
 
 def evaluate_method(df: pd.DataFrame, method_name: str, allocator) -> tuple[pd.DataFrame, dict]:
@@ -313,7 +335,8 @@ def evaluate_method(df: pd.DataFrame, method_name: str, allocator) -> tuple[pd.D
             {
                 "Risk_Profile": row["Risk_Profile"],
                 "method": method_name,
-                "allocation_distance": allocation_distance(weights, targets),
+                "target_weight_distance": suitability_distance(weights, target_weight_reference(row)),
+                "band_midpoint_distance": suitability_distance(weights, band_midpoint_reference(row["Risk_Profile"])),
                 "equity_weight": group_sum(weights, "equity"),
                 "bond_weight": group_sum(weights, "bonds"),
                 "cash_weight": group_sum(weights, "cash"),
@@ -325,7 +348,7 @@ def evaluate_method(df: pd.DataFrame, method_name: str, allocator) -> tuple[pd.D
     detail_df = pd.DataFrame(records)
     summary = (
         detail_df.groupby("Risk_Profile")[
-            ["allocation_distance", "expected_return", "volatility", "sharpe", "equity_weight", "bond_weight", "cash_weight", "crypto_weight"]
+            ["target_weight_distance", "band_midpoint_distance", "expected_return", "volatility", "sharpe", "equity_weight", "bond_weight", "cash_weight", "crypto_weight"]
         ]
         .mean()
         .reset_index()
@@ -367,11 +390,18 @@ def main() -> None:
     combined_summary.to_csv(args.output_dir / "portfolio_method_summary.csv", index=False)
 
     best_by_profile = (
-        combined_summary.sort_values(["Risk_Profile", "allocation_distance", "sharpe"])
+        combined_summary.sort_values(["Risk_Profile", "target_weight_distance", "sharpe"])
         .groupby("Risk_Profile", as_index=False)
         .first()
     )
     best_by_profile.to_csv(args.output_dir / "best_method_by_profile.csv", index=False)
+
+    best_by_primary_metric = (
+        combined_summary.sort_values(["Risk_Profile", "band_midpoint_distance", "sharpe"])
+        .groupby("Risk_Profile", as_index=False)
+        .first()
+    )
+    best_by_primary_metric.to_csv(args.output_dir / "best_method_by_band_midpoint.csv", index=False)
 
     metadata = {
         "assets": ASSETS,
