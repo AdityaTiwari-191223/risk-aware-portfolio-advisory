@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Suitability-aware portfolio advisory: investor profiling, portfolio construction and constrained reinforcement learning"
+title: "Suitability-aware portfolio advisory with investor profiling, portfolio optimization and constrained reinforcement learning"
 authors:
   - family-names: "Tiwari"
     given-names: "Aditya"
