@@ -225,19 +225,31 @@ def main() -> None:
     parser.add_argument("--horizon", type=int, default=24)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--sample-size", type=int, default=180)
+    parser.add_argument(
+        "--q-table-input", type=Path, default=None,
+        help="Evaluate an existing saved Q-table instead of training a new policy.",
+    )
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(args.dataset)
     investor_cache = prepare_investor_cache(df, sample_size=args.sample_size, seed=args.seed)
-    q_table = train_q_learning(investor_cache, episodes=args.episodes, horizon=args.horizon, seed=args.seed)
-    with (args.output_dir / "q_table.json").open("w", encoding="utf-8") as file:
-        json.dump(q_table, file, indent=2)
+    if args.q_table_input is None:
+        q_table = train_q_learning(investor_cache, episodes=args.episodes, horizon=args.horizon, seed=args.seed)
+        with (args.output_dir / "q_table.json").open("w", encoding="utf-8") as file:
+            json.dump(q_table, file, indent=2)
+        policy_source = "freshly_trained"
+    else:
+        with args.q_table_input.open("r", encoding="utf-8") as file:
+            q_table = json.load(file)
+        policy_source = f"saved_q_table:{args.q_table_input.as_posix()}"
     detail_df, summary_df = evaluate_policy(investor_cache, q_table, episodes=180, horizon=args.horizon, seed=args.seed + 7)
     detail_df.to_csv(args.output_dir / "rl_policy_detail.csv", index=False)
     summary_df.to_csv(args.output_dir / "rl_policy_summary.csv", index=False)
     overall_summary = summary_df.groupby("method")[["cumulative_return", "annualized_return", "annualized_volatility", "sharpe", "max_drawdown", "avg_turnover", "avg_reward"]].mean().reset_index().sort_values("avg_reward", ascending=False)
     overall_summary.to_csv(args.output_dir / "rl_policy_overall_summary.csv", index=False)
+    (args.output_dir / "policy_source.txt").write_text(policy_source + "\\n", encoding="utf-8")
+    print(f"Policy source: {policy_source}")
     print("RL policy summary by profile:")
     print(summary_df.to_string(index=False))
     print("\nRL policy overall summary:")
