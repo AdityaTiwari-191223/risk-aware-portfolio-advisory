@@ -30,3 +30,64 @@ All restored files were copied from the historical `main` branch, not rewritten 
 
 ## Manuscript preservation
 The manuscript file is intentionally not included in this code patch and must remain unchanged. Repository changes are being made to close implementation and artifact gaps relative to the manuscript, not to alter manuscript claims.
+
+
+## Manuscript-to-repository reproducibility audit
+
+**Reference:** the original manuscript, *Suitability-aware portfolio advisory with investor profiling, portfolio optimization and constrained reinforcement learning*. This audit documents repository support only. It does not revise, replace, or reinterpret the manuscript.
+
+### Reproduction map
+
+| Manuscript item | Manuscript protocol/result | Repository support | Status |
+|---|---|---|---|
+| Synthetic investor data | 3,000 records; seed 42; three profiles; 20 predictor features | `src/data_generation/generate_synthetic_investor_data.py` | Generator restored; raw dataset is regenerable, not committed |
+| Profiling, Table 3 | 5-fold stratified CV; 80/20 holdout; seed 42; logistic regression holdout macro-F1 0.8098 and balanced accuracy 0.8117 | `src/profiling/train_risk_model.py` | Script restored; historical output CSVs are not archived in the historical output folder |
+| Feature ablation, Table 4 | Holdout macro-F1: all 0.8098; without demographic 0.8013; financial 0.7868; behavioral 0.7693; investment 0.7760 | `src/profiling/run_ablation_study.py` | Script restored; exact historical outputs need regeneration and comparison |
+| Portfolio construction, Tables 5–6 | 300 balanced investors; seed 42; four allocators; band-midpoint distance is primary, target-weight distance secondary | `src/portfolio/portfolio_baselines.py` | Allocator restored; original investor-level detail CSVs are not present |
+| Main RL comparison, Table 7 | 700 training episodes; 180 evaluation episodes; 24 steps; five fixed policies plus learned policy; 2.5% risk-free rate | `src/rl/rl_trading_layer.py` | Script restored; default training episodes now aligned to 700; original episode-level detail/summary CSVs are absent |
+| Learned policy, Table 8 | Single trained Q-table and greedy policy choices by profile and market state | `results/rl_trading/q_table.json`; `src/rl/rl_trading_layer.py` | Saved Q-table restored; matching original decision-level log is absent |
+| Historical check, Table 9 | Fixed average weights; VTI, VEA, BND, VNQ, GLD, BTC-USD, SHV; monthly adjusted prices Jan 2019–Apr 2026; no rebalancing | `src/backtest/historical_backtest.py` | Workflow restored; raw monthly return snapshot and historical summary are absent; a fresh yfinance download is not guaranteed to reproduce the same values |
+| Statistical tables, Tables 10–12 | Paired investor-level portfolio tests; unpaired 180-episode RL tests; paired monthly historical tests; six-month block bootstrap for Sharpe | `statistical_robustness.py` | Utility restored; original raw investor/episode/monthly inputs are not all present |
+| Figures | Manuscript figures are generated from intermediate experiment outputs | `src/figures/make_publication_figures.py` | Historical generator retained; expected intermediate folders are incomplete |
+
+### RL: manuscript analysis versus supplementary seed analysis
+
+The manuscript's Section 5.2 describes its main RL comparison as an **unpaired** bootstrap and Mann–Whitney U test across 180 evaluation episodes. Section 6.4.1 separately reports 25 independent training runs, with 17/25 wins and nominal Wilcoxon p = 0.045.
+
+The newer `src/suitability_advisor/rl/qlearning.py` framework contains supplementary seed-level analyses. The archived `results/rl/legacy_original_*` and `results/rl/crn_corrected_*` files both currently report 16/25 RL reward wins. The CRN version matches investors, regimes and shocks across policies and uses a corrected annualization convention. These are not interchangeable with the manuscript's 180-episode comparison.
+
+- Do not relabel 16/25 as the manuscript's 17/25.
+- Do not substitute seed-level p-values (0.0667 in the legacy archive; 0.04215 in the CRN archive) for manuscript p = 0.045.
+- Do not substitute corrected CRN Sharpe values for Table 7.
+- Keep CRN and transaction-cost sensitivity experiments as supplementary analyses unless the manuscript is formally revised by its authors.
+
+The restored historical RL script's default was changed from 800 to 700 training episodes to match the manuscript. Its evaluation remains 180 episodes. This aligns the command default; it does not prove a fresh run will reproduce missing historical outputs exactly.
+
+### Manuscript-era reproduction commands
+
+Run from the repository root. These commands write into a separate folder so archived files and the restored Q-table are not overwritten.
+
+```bash
+python src/data_generation/generate_synthetic_investor_data.py --rows 3000 --seed 42 --output-csv data/generated/synthetic_investor_profiles.csv --output-meta data/generated/synthetic_investor_profiles_meta.json
+python src/profiling/train_risk_model.py --dataset data/generated/synthetic_investor_profiles.csv --output-dir results/manuscript_reproduction/profiling
+python src/profiling/run_ablation_study.py --dataset data/generated/synthetic_investor_profiles.csv --output-dir results/manuscript_reproduction/ablation
+python src/portfolio/portfolio_baselines.py --dataset data/generated/synthetic_investor_profiles.csv --output-dir results/manuscript_reproduction/portfolio --sample-size 300 --seed 42
+python src/rl/rl_trading_layer.py --dataset data/generated/synthetic_investor_profiles.csv --output-dir results/manuscript_reproduction/rl --episodes 700 --horizon 24 --seed 42 --sample-size 180
+```
+
+The historical check requires the optional market dependency and external price retrieval. Save the exact downloaded monthly return CSV before calculating historical metrics. The statistical utility requires raw investor-, episode- and month-level inputs; seed-level CRN summaries are not substitutes.
+
+### Remaining exact-reproduction gaps
+
+1. Original manuscript-era 180-episode RL detail and summary CSVs are absent.
+2. The original 25-run seed-level observations supporting 17/25 and p = 0.045 have not been identified. The currently archived 25-seed files give 16/25 under two later configurations.
+3. Original historical monthly asset returns and Table 9 raw return-path inputs are absent.
+4. Original investor-level portfolio detail and all statistical input tables are not present in the recovered output layout.
+5. Historical figure-generation inputs are incomplete.
+6. Passing unit tests verifies software tests, not numerical identity with the manuscript.
+
+Until those raw observations are recovered or the historical protocols are rerun and reconciled, describe this repository as containing **restored historical code plus archived supplementary results**, not as a fully verified reproduction of every manuscript table.
+
+### Manuscript preservation
+
+This audit is repository documentation only. The manuscript, its tables, figures, claims, and prose remain untouched.
