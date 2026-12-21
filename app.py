@@ -231,6 +231,6 @@ if st.button("Get Recommendation", type="primary"):
 
 st.divider()
 st.caption(
-    "Source: github.com/<your-username>/<your-repo> · "
+    "Source: github.com/AdityaTiwari-191223/risk-aware-portfolio-advisory · "
     "Investor data is fully synthetic. Market scenario uses a simulated regime model, not live prices."
 )
