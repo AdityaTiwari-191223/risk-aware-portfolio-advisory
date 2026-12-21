@@ -1,107 +1,113 @@
 # Manuscript-to-Code Reproducibility Audit
 
-**Scope:** Comparison of the anonymized 36-page manuscript supplied for this audit with the repository on `main`. The manuscript itself was not modified.
+**Scope:** Audit of the supplied anonymized manuscript against code and archived result artifacts present on `main`. The manuscript itself was not modified.
 
-**Overall assessment: PARTIAL REPRODUCIBILITY.** Passing repository tests and reproducing selected outputs does not establish that every manuscript experiment has been independently reproduced.
+**Overall assessment: PARTIAL REPRODUCIBILITY WITH MATERIAL DISCREPANCIES.** The repository contains more archived experiment outputs than a prior audit recorded. However, archived CSVs are not the same as independent regeneration from original raw inputs and protocols.
 
 ## 1. Title and authorship
 
-Manuscript title:
+The manuscript title is:
 
 > Suitability-aware portfolio advisory with investor profiling, portfolio optimization and constrained reinforcement learning
 
-The repository citation metadata has been aligned to this title.
+`CITATION.cff` is aligned to this title. The author names and order supplied by the authors are Aditya Tiwari and Vedant Mohan Karare; the citation metadata reflects them.
 
-Authors supplied by the authors: Aditya Tiwari; Vedant Mohan Karare. The author names and order in `CITATION.cff` are consistent with that information.
+## 2. Experiments with archived outputs and/or execution evidence
 
-## 2. Results with execution evidence
+### Investor profiling and ablation
 
-The following values were observed in the completed manuscript reproduction run recorded during repository preparation. They are evidence for the executed pipeline, not proof that every original experimental input or historical run has been recovered.
+The manuscript reproduction run completed with holdout macro-F1 0.8098 and balanced accuracy 0.8117. The archived `results/SUMMARY.md` also contains model comparison, holdout interval/repeated-split and ablation tables. The executed ablation outputs were:
+- All features: macro-F1 0.8098; balanced accuracy 0.8117.
+- Without demographic: 0.8013; 0.8017.
+- Without financial: 0.7868; 0.7883.
+- Without investment: 0.7760; 0.7750.
+- Without behavioral: 0.7693; 0.7700.
 
-### Investor profiling
+**Assessment:** Core synthetic profiling and ablation pipeline reproduced. Additional archived robustness tables exist; exact figure/table-by-table manuscript reconciliation remains outstanding.
 
-| Metric | Observed result |
-|---|---:|
-| Cross-validation macro-F1 mean | 0.773114 |
-| Holdout accuracy | 0.8100 |
-| Holdout macro-F1 | 0.8098 |
-| Holdout balanced accuracy | 0.8117 |
+### Portfolio allocation and inference
 
-### Feature ablation
+Archived outputs include `results/portfolio/portfolio_summary.csv` and `portfolio_tests.csv`. The executed 300-investor synthetic run produced these winners:
 
-| Configuration | Holdout macro-F1 | Balanced accuracy |
-|---|---:|---:|
-| All features | 0.8098 | 0.8117 |
-| Without demographic | 0.8013 | 0.8017 |
-| Without financial | 0.7868 | 0.7883 |
-| Without investment | 0.7760 | 0.7750 |
-| Without behavioral | 0.7693 | 0.7700 |
-
-### Portfolio allocation
-
-The 300-investor synthetic portfolio run completed. The winning methods observed were:
-
-| Profile | Target-weight distance winner | Allocation-band midpoint distance winner |
+| Profile | Target-weight distance | Allocation-band midpoint distance |
 |---|---|---|
 | Aggressive | Mean-variance | Risk parity |
 | Balanced | Heuristic | Heuristic |
 | Conservative | Heuristic | Heuristic |
 
-Observed winning distances:
-- Target-weight distance: Aggressive 0.261731; Balanced 0.074261; Conservative 0.046915.
-- Band-midpoint distance: Aggressive 0.235814; Balanced 0.247413; Conservative 0.182168.
+The stored CSVs include investor-level statistical comparison summaries. The full original row-level observations are not bundled in those summary files.
 
-### Archived Q-table evaluation
+**Assessment:** Synthetic portfolio results reproduced in the completed run; archived statistical summaries exist. Exact raw-observation regeneration and full manuscript table reconciliation remain to be confirmed.
 
-The archived Q-table evaluation produced:
-- Cumulative return: 0.053479
-- Sharpe ratio: 0.499815
-- Average reward: 0.030407
+### Reinforcement learning: archived 25-seed runs
 
-These round to the manuscript Table 7 RL overall metrics (0.0535, 0.4998, 0.0304). This verifies evaluation of the archived Q-table under the restored evaluation path; it does **not** independently reproduce the original training procedure or seed-level robustness experiment.
+The repository contains `results/rl/legacy_original_per_seed.csv`, `legacy_original_summary.csv`, and `legacy_original_tests.csv`, plus corresponding `crn_corrected_*.csv` files. `scripts/run_rl.py` documents a 25-seed main protocol (700 training episodes, 180 evaluation episodes, 24-step horizon).
 
-### Automated tests
+A direct count from the archived per-seed CSVs gives:
+- Legacy-original run: 25 seeds, 150 method-seed rows; RL policy beats Black-Litterman on cumulative return in **9/25** seeds.
+- CRN-corrected run: 25 seeds, 150 method-seed rows; RL policy beats Black-Litterman on cumulative return in **0/25** seeds.
 
-- Local test suite: 16 passed.
-- GitHub Actions: Python 3.10 and Python 3.12 test jobs passed on the merged PR.
+The archived paired-test CSVs report:
+- Legacy-original RL vs Black-Litterman: mean difference 0.000475; Wilcoxon p=0.06670.
+- CRN-corrected RL vs Black-Litterman: mean difference 0.000475; Wilcoxon p=0.04215.
 
-Tests validate implemented code paths. They do not independently validate all scientific claims.
+These results do **not** support a claim of 17/25 wins or p=0.045 as a general description of the current archived runs. The manuscript's exact protocol, metric, comparator, and source run must be traced before deciding whether this is a manuscript inconsistency or whether another original run exists. Do not substitute one run for another or silently change manuscript claims.
 
-## 3. Claims and experiments not yet independently reproduced
+The archived Q-table evaluation separately reproduced Table 7 overall RL metrics to four decimal places (cumulative return 0.053479; Sharpe 0.499815; average reward 0.030407). This evaluates a saved policy; it does not prove the training experiment.
 
-| Manuscript item / claim | Current evidence | Assessment |
+**Assessment:** 25-seed archived outputs exist, but material differences from the manuscript's stated win count/p-value require resolution. Full independent rerun from a clean environment has not been established by the archived files alone.
+
+### RL policy decisions and sensitivity
+
+`results/rl/policy_by_profile_momentum.csv` contains 9 profile-by-momentum decision groups, including decision counts and top-policy shares. Sensitivity outputs also exist for transaction costs, risk penalty, turnover, diversification and excess-cash penalty. For example, `cost50_retrained_tests.csv` records 10 seeds, not the 25-seed main protocol.
+
+**Assessment:** Archived decision and sensitivity summaries exist. Sensitivity runs use smaller seed counts and must not be represented as the 25-seed primary experiment. Reproduction from scratch and exact comparison to each manuscript claim remain outstanding.
+
+### Historical market experiment
+
+Archived files `results/historical/summary.csv` and `results/historical/tests.csv` exist. The summary contains 12 profile/method rows and reports 86 monthly observations. The downloader script documents seven instruments (VTI, VEA, BND, VNQ, GLD, BTC-USD, SHV), monthly adjusted prices, January 2019 through April 2026, and writes raw returns to `data/raw/monthly_returns.csv`.
+
+The raw monthly-return input is not bundled in the repository. The archived summary/test CSVs therefore document prior results, but do not permit independent recalculation of the historical portfolio return path from the raw observations.
+
+**Assessment:** Historical summary and statistical outputs are archived; raw market input is absent, so the exact historical run is not independently reproducible from the repository alone.
+
+## 3. Key discrepancies and unresolved evidence
+
+| Item | Evidence in repository | Assessment |
 |---|---|---|
-| Table 8 policy-choice / decision-level analysis | Original decision-level logs not established as available | Not verified |
-| Table 9 historical performance | Original monthly return inputs and complete original run not recovered | Not verified |
-| Table 10 portfolio statistical tests | Original investor-level observations not established | Not verified |
-| Table 11 RL statistical tests | Original episode-level observations not established | Not verified |
-| Table 12 historical statistical tests | Original monthly return observations not established | Not verified |
-| 25 independent RL training seeds, win count and Wilcoxon result | Original per-seed outputs not recovered; later archived configurations differ | Not verified |
-| Transaction-cost / slippage sensitivity | Complete original experiment inputs and outputs not established | Not verified |
-| Historical market-data return path (Jan 2019–Apr 2026) | Historical backtest code exists, but original data snapshot and matching run evidence are not established | Not verified |
-| All publication figures | Some intermediate historical inputs are missing; figure-by-figure comparison not completed | Partially verified |
+| Synthetic profiling / ablation | Reproduction execution and archived tables | Reproduced |
+| Synthetic portfolio allocation | Reproduction execution and archived summaries/tests | Reproduced at summary level |
+| Table 7 archived Q-table metrics | Saved Q-table evaluation matches rounded metrics | Evaluation reproduced; training not proven |
+| 25-seed RL win-count claim | Two archived 25-seed CSV sets yield 9/25 and 0/25 RL wins vs Black-Litterman | Material discrepancy; manuscript claim unresolved |
+| RL paired significance claim | Archived p-values 0.06670 (legacy) and 0.04215 (CRN-corrected) vs Black-Litterman | Run/protocol-specific; manuscript mapping unresolved |
+| RL decision policy | Profile/momentum policy summary exists | Archived summary available; full decision trace not audited |
+| RL sensitivity | Multiple 10-seed CSV sets exist | Archived sensitivity evidence; not full 25-seed reproduction |
+| Historical performance | 86-month summary and tests exist | Archived summary; raw monthly returns missing |
+| Historical statistical tests | Historical test CSV exists | Archived test outputs; raw input unavailable for independent recalculation |
+| All publication figures/tables | Several archived outputs exist; full figure-by-figure comparison incomplete | Not fully audited |
 
-## 4. Important limitations
+## 4. Reproduction and evidence limitations
 
-1. A fresh market-data download is not necessarily equivalent to the exact historical data snapshot used in the manuscript.
-2. A saved Q-table evaluation is not the same as reproducing its original training process.
-3. A statistical test script is not evidence that the manuscript's reported p-values were reproduced; the underlying observations and exact protocol are required.
-4. Synthetic reproduction supports only the synthetic experiments actually executed with the documented generator and settings.
-5. No missing results have been fabricated, and no manuscript text, tables, figures or claims have been changed as part of this audit.
+1. Archived result CSVs are evidence that outputs were saved, not proof that they were generated by the exact manuscript version or protocol.
+2. The raw historical monthly-return input is not included, preventing independent recomputation of historical summaries and tests.
+3. The RL per-seed files contain two different 25-seed experiment variants. Their different outcomes must remain distinct.
+4. The manuscript's reported RL win count and significance claim need a precise mapping to a specific archived run and metric; current evidence does not establish that mapping.
+5. Statistical test outputs should be recalculated from the underlying per-seed/per-investor/per-month observations when available. Summary CSVs alone are insufficient for a full independent audit.
+6. No missing result has been fabricated, and the manuscript has not been edited.
 
 ## 5. Reproduction commands
-
-From a clean environment with the project's documented development dependencies installed:
 
 ```bash
 python scripts/run_manuscript_reproduction.py
 python -m pytest -q
+python scripts/run_rl.py legacy_original crn_corrected
+python scripts/download_monthly_returns.py
 ```
 
-The runner writes outputs under `results/manuscript_reproduction/`. Historical market-data backtesting and raw-input statistical tests remain separate workflows and require their original inputs to support an exact reproduction claim.
+The RL command writes the 25-seed main-variant outputs under `results/rl/`. The historical downloader requires network access and retrieves current provider data; a fresh download may differ from the original historical snapshot.
 
 ## 6. Final conclusion
 
-The repository currently supports reproducibility of the synthetic investor-profiling and ablation runs, the synthetic portfolio allocation runs, and evaluation of the archived Q-table metrics described above. The full 25-seed RL training/robustness experiment, historical market experiment, associated raw-input statistical tests, and all figure-level comparisons remain unverified.
+The repository supports execution of the core synthetic profiling, ablation and portfolio workflows; contains archived 25-seed RL and sensitivity outputs; and contains archived 86-month historical summary and statistical outputs. However, the archived RL runs materially differ from the manuscript's stated win-count/significance claim, and the historical raw return input is absent. These issues must be resolved before describing the entire manuscript as fully reproduced.
 
-**Do not describe the complete manuscript as fully reproduced until the missing original inputs, run-level outputs, and protocols have been recovered and independently rerun.**
+**Do not claim full scientific reproducibility until the RL manuscript-to-run discrepancy is explained and the historical raw data or an appropriately versioned immutable snapshot is made available.**
