@@ -1,8 +1,14 @@
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Generated synthetic data
 data/generated/*.csv
 data/generated/*.json
+
+# Generated experiment outputs (the tracked demo Q-table is retained)
 results/ablation/*
 results/portfolio_baselines/*
 results/historical_backtest/*
@@ -10,5 +16,7 @@ results/synthetic_investor_profiles/*
 results/tables/*
 results/rl_trading/*
 !results/rl_trading/q_table.json
-docs/paper/figures/*
-.DS_Store
+
+# Local editor and operating-system files
+.vscode/
+.idea/
