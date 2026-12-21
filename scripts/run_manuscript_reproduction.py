@@ -77,12 +77,22 @@ def main() -> None:
         ],
     )
     run_step(
-        "Train and evaluate constrained RL policy",
+        "Retrain constrained RL policy (separate supplementary output)",
+        [
+            py, "src/rl/rl_trading_layer.py",
+            "--dataset", str(dataset), "--output-dir", str(output_root / "rl_retraining"),
+            "--episodes", str(args.episodes), "--horizon", str(args.horizon),
+            "--seed", str(args.seed), "--sample-size", str(args.rl_sample_size),
+        ],
+    )
+    run_step(
+        "Reproduce manuscript-era RL evaluation using the archived Q-table",
         [
             py, "src/rl/rl_trading_layer.py",
             "--dataset", str(dataset), "--output-dir", str(rl),
             "--episodes", str(args.episodes), "--horizon", str(args.horizon),
             "--seed", str(args.seed), "--sample-size", str(args.rl_sample_size),
+            "--q-table-input", "results/rl_trading/q_table.json",
         ],
     )
     print(f"\nCompleted manuscript-era synthetic pipeline. Outputs: {output_root}", flush=True)
