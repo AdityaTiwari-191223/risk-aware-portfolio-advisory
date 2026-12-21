@@ -1,14 +1,19 @@
-.venv/
+# Python
 __pycache__/
-*.pyc
-data/generated/*.csv
-data/generated/*.json
-results/ablation/*
-results/portfolio_baselines/*
-results/historical_backtest/*
-results/synthetic_investor_profiles/*
-results/tables/*
-results/rl_trading/*
-!results/rl_trading/q_table.json
-docs/paper/figures/*
-.DS_Store
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local environment and logs
+.env
+.env.*
+*.log
+
+# Downloaded / generated raw inputs (not tracked)
+data/raw/
+
+# Keep archived research result tables tracked; ignore only temporary details.
+results/**/*_detail.csv
+results/**/detail.csv

@@ -1,0 +1,2 @@
+best_model,n,holdout_macro_f1,ci95_low,ci95_high,repeated_split_mean,repeated_split_sd,chance_macro_f1
+logistic_regression,1252,0.8523851989469411,0.8072294219158809,0.8953090038348599,0.8518704159639239,0.022196387731748653,0.3333333333333333

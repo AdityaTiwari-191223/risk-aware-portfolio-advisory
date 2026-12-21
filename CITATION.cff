@@ -1,19 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Risk-Aware Portfolio Advisory with Investor Profiling, Black-Litterman Allocation, and Reinforcement Learning"
+title: "Suitability-aware portfolio advisory: investor profiling, portfolio construction and constrained reinforcement learning"
 authors:
   - family-names: "Tiwari"
     given-names: "Aditya"
-version: 1.0.2
-date-released: 2026-06-26
-doi: 10.5281/zenodo.20943881
-url: "https://github.com/AdityaTiwari-191223/risk-aware-portfolio-advisory"
+  - family-names: "Karare"
+    given-names: "Vedant Mohan"
+version: 1.0.0
 license: MIT
 repository-code: "https://github.com/AdityaTiwari-191223/risk-aware-portfolio-advisory"
 abstract: >
-  Code for a research prototype linking investor risk profiling,
-  profile-aware portfolio construction (heuristic, mean-variance,
-  Black-Litterman, and risk parity), and reinforcement-learning-based
-  policy selection among explicit candidate allocators. Includes a
-  historical backtest on real market data and a bootstrap/significance
-  testing module for all comparative claims.
+  Research code for a three-stage advisory pipeline: investor profiling, profile-conditioned
+  portfolio construction (heuristic, mean-variance, Black-Litterman, risk parity) and
+  reinforcement-learning selection among vetted policies, with robustness checks.

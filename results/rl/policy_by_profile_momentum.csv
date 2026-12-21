@@ -1,0 +1,10 @@
+profile,momentum,n_decisions,top_policy,top_share
+Aggressive,falling (< -1%),510,defensive_shift,0.994
+Aggressive,flat (-1% to 1%),548,black_litterman,0.564
+Aggressive,rising (> 1%),550,black_litterman,0.707
+Balanced,falling (< -1%),352,mean_variance,0.881
+Balanced,flat (-1% to 1%),570,black_litterman,0.928
+Balanced,rising (> 1%),470,defensive_shift,0.809
+Conservative,falling (< -1%),303,risk_parity,1.0
+Conservative,flat (-1% to 1%),607,risk_parity,0.947
+Conservative,rising (> 1%),410,mean_variance,0.832
