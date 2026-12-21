@@ -116,3 +116,8 @@ After correcting the reproduction runner to use separate sample sizes (300 for p
 | Heuristic | 0.0490 | 0.049030 | 0.3189 | 0.318921 | 0.0163 | 0.016265 |
 
 The learned RL policy is close but not numerically identical: manuscript cumulative return 0.0535 versus 0.053661; Sharpe 0.4998 versus 0.486287; average reward 0.0304 versus 0.030169. This isolates the remaining Table 7 discrepancy to the learned policy output; it does not establish bit-for-bit reproduction. The original episode-level observations and original trained Q-table provenance are still unavailable, so the manuscript's statistical inference cannot be independently reconstructed from this run.
+
+
+### Saved Q-table provenance check (21 December 2026)
+
+The restored `results/rl_trading/q_table.json` was checked across the available `main`, `research-reproducibility-upgrade`, and `submission/manuscript-artifact-recovery` branches. Its content is identical across those refs (blob SHA `8b02a61067db24f2e81182c8dc935fc6a7e84309`). The file contains **38 state entries**. The original manuscript's discussion of Table 8 states that only **38 of 81 possible states** were visited during training. This is a meaningful consistency check supporting the saved Q-table as the intended historical artifact, but it does not establish its exact training-run provenance or prove that it generated the Table 7 learned-policy metrics. The Q-table's embedded greedy action choices also cannot by themselves reproduce Table 8's decision-frequency percentages; those require the evaluation trajectory/state visitation counts.
