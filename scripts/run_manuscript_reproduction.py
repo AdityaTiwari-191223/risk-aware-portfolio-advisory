@@ -25,7 +25,8 @@ def main() -> None:
     )
     parser.add_argument("--rows", type=int, default=3000)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--sample-size", type=int, default=300)
+    parser.add_argument("--sample-size", type=int, default=300, help="Investor sample size for portfolio baselines.")
+    parser.add_argument("--rl-sample-size", type=int, default=180, help="Investor-cache sample size for the historical RL experiment.")
     parser.add_argument("--episodes", type=int, default=700)
     parser.add_argument("--horizon", type=int, default=24)
     parser.add_argument(
@@ -81,7 +82,7 @@ def main() -> None:
             py, "src/rl/rl_trading_layer.py",
             "--dataset", str(dataset), "--output-dir", str(rl),
             "--episodes", str(args.episodes), "--horizon", str(args.horizon),
-            "--seed", str(args.seed), "--sample-size", str(args.sample_size),
+            "--seed", str(args.seed), "--sample-size", str(args.rl_sample_size),
         ],
     )
     print(f"\nCompleted manuscript-era synthetic pipeline. Outputs: {output_root}", flush=True)
