@@ -21,7 +21,7 @@ A short backtest then applies the resulting average allocations to **real histor
 - The **investor dataset is synthetic** — generated from a documented noisy latent-score model (`src/data_generation/generate_synthetic_investor_data.py`), not real survey or client data.
 - The **market data in the backtest is real** (downloaded via `yfinance`).
 - The **RL agent is tabular Q-learning** over a discretized state space, not deep RL.
-- **All comparative claims have been statistically tested** (bootstrap confidence intervals + significance tests on the per-investor / per-episode / per-month outputs, not just point estimates) — see `results/` and the paper's Section VI-E. Several results hold up strongly (p < 0.0001); a couple do not clear a 95% threshold and are reported as such rather than overstated.
+- **Statistical robustness is not automatically reproduced by the main pipeline.** `statistical_robustness.py` is a separate analysis utility that requires raw per-investor, per-episode, and monthly-return CSV inputs. Its input paths are unconfigured by default, and those raw inputs/results are not currently committed in this repository. Do not treat the script's presence as evidence that a reviewer can reproduce the paper's reported confidence intervals or p-values from this checkout alone. The statistical claims in the manuscript must be checked against the actual analysis files and archived research version before submission.
 
 This is a methodology research prototype, not a production advisory system. See the paper's Limitations section for the full list of what this does *not* establish.
 
@@ -93,7 +93,7 @@ python src/backtest/historical_backtest.py
 python src/figures/make_publication_figures.py
 ```
 
-Each script is independent and writes its outputs to `results/<stage>/`. Random seeds are fixed throughout (`seed=42`) so re-running steps 1–5 reproduces the paper's numbers; step 6 depends on `yfinance` returning the same historical prices, which is generally stable but not guaranteed to be byte-identical over time.
+Each script writes generated outputs to `results/<stage>/` (or the stage-specific path shown above). Most generated CSV/JSON outputs are excluded from Git by `.gitignore`; this checkout therefore does not contain the complete set of intermediate results needed to inspect every reported table. Random seeds are set for the synthetic generation and model simulations, but exact reproduction also depends on package versions, runtime behavior, and (for step 6) the historical data returned by `yfinance`. The repository currently specifies minimum dependency versions rather than a fully pinned environment. Treat reproducibility as requiring the same code version, dependency environment, configuration, and input data—not just the seed.
 
 ## Running the demo
 
@@ -107,7 +107,7 @@ To deploy it publicly (e.g., on Streamlit Community Cloud or a Hugging Face Spac
 
 ## Statistical testing
 
-`results/` also includes the bootstrap/significance-testing script used to validate every comparative claim in the paper (`statistical_robustness.py`, included at the repo root). It computes paired/unpaired bootstrap confidence intervals and Wilcoxon/Mann-Whitney tests on the raw per-investor, per-episode, and per-month outputs — see the script's docstring for expected input formats.
+`statistical_robustness.py` is located at the repository root. It can calculate bootstrap confidence intervals and paired comparisons when supplied with the raw input CSVs described in its docstring. The current checkout does not include those input files, and the script's three input-path variables are `None` by default. Consequently, running it without configuring the paths will skip all analyses; it will not regenerate the paper's statistical results on its own.
 
 ## Citation
 
