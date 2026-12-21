@@ -71,7 +71,7 @@ The single entry point below generates the synthetic dataset, runs profiling and
 python scripts/run_manuscript_reproduction.py
 ```
 
-Optional overrides are available for `--rows`, `--seed`, `--sample-size`, `--episodes`, `--horizon`, and `--output-root`. Defaults are 3,000 rows, seed 42, 300 investors, 700 training episodes, and a 24-step horizon. The RL evaluation remains 180 episodes, as defined by the historical script.
+Optional overrides are available for `--rows`, `--seed`, `--sample-size`, `--rl-sample-size`, `--episodes`, `--horizon`, and `--output-root`. Defaults are 3,000 rows, seed 42, 300 portfolio investors, 180 RL investors, 700 training episodes, and a 24-step horizon. The RL evaluation uses 180 episodes, as defined by the historical script.
 
 The historical check requires the optional market dependency and external price retrieval. Save the exact downloaded monthly return CSV before calculating historical metrics. The statistical utility requires raw investor-, episode- and month-level inputs; seed-level CRN summaries are not substitutes.
 
@@ -101,3 +101,18 @@ The user ran `python scripts/run_manuscript_reproduction.py` locally and then re
 - Portfolio Table 6 primary band-midpoint-distance winners match: aggressive / risk parity = **0.235814**; balanced / heuristic = **0.247413**; conservative / heuristic = **0.182168**.
 
 These are observed local-run values, recorded from the console output. The generated CSV files remain in the user's local working copy unless separately committed. This verification does not establish reproduction of the missing investor-level records, RL inference tables, historical backtest, or original 25-run robustness result.
+
+
+### Verified main RL comparison (21 December 2026)
+
+After correcting the reproduction runner to use separate sample sizes (300 for portfolio construction and 180 for RL), the user reran the historical RL script with 700 training episodes, 180 evaluation episodes, 24 steps, seed 42, and an RL investor sample of 180. The five fixed-policy baselines reproduce the manuscript's Table 7 values to four decimal places:
+
+| Method | Manuscript cumulative return | Reproduction | Manuscript Sharpe | Reproduction | Manuscript average reward | Reproduction |
+|---|---:|---:|---:|---:|---:|---:|
+| Black-Litterman | 0.0477 | 0.047743 | 0.3756 | 0.375551 | 0.0297 | 0.029730 |
+| Mean-variance | 0.0644 | 0.064433 | 0.5673 | 0.567308 | 0.0272 | 0.027174 |
+| Defensive shift | 0.0416 | 0.041627 | 0.2991 | 0.299146 | 0.0263 | 0.026311 |
+| Risk parity | 0.0477 | 0.047662 | 0.3384 | 0.338351 | 0.0246 | 0.024581 |
+| Heuristic | 0.0490 | 0.049030 | 0.3189 | 0.318921 | 0.0163 | 0.016265 |
+
+The learned RL policy is close but not numerically identical: manuscript cumulative return 0.0535 versus 0.053661; Sharpe 0.4998 versus 0.486287; average reward 0.0304 versus 0.030169. This isolates the remaining Table 7 discrepancy to the learned policy output; it does not establish bit-for-bit reproduction. The original episode-level observations and original trained Q-table provenance are still unavailable, so the manuscript's statistical inference cannot be independently reconstructed from this run.
