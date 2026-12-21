@@ -221,7 +221,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Train and evaluate a profile-aware RL trading layer.")
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--episodes", type=int, default=800)
+    parser.add_argument("--episodes", type=int, default=700)
     parser.add_argument("--horizon", type=int, default=24)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--sample-size", type=int, default=180)
