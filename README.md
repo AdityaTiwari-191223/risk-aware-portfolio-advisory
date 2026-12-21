@@ -80,7 +80,7 @@ These caveats are part of the research result, not implementation details to be 
 - Archived experiment outputs are included; a fresh full regeneration of every experiment has not been claimed as part of this package validation.
 - External SCF and historical-market downloads require separate retrieval and are not bundled.
 
-See [Reproducibility](docs/REPRODUCIBILITY.md) for exact commands and known gaps.
+See [Reproducibility](docs/REPRODUCIBILITY.md) for exact commands and known gaps. The manuscript-specific artifact mapping and unresolved reproduction gaps are documented in [Manuscript artifact recovery](docs/MANUSCRIPT_ARTIFACT_RECOVERY.md).
 
 ## Citation and licence
 
