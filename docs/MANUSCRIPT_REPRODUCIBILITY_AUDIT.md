@@ -177,3 +177,23 @@ The supplied monthly returns and weights were independently combined to form eac
 The volatility reconciliation is important: the supplied summary uses the population standard deviation of monthly returns (`ddof=0`), while the current repository function `path_stats()` uses the sample standard deviation (`ddof=1`). This explains the earlier apparent volatility and Sharpe mismatch. The raw input and weights reproduce the supplied summary exactly when the summary's population-standard-deviation convention is applied. The current implementation's sample-standard-deviation convention therefore remains a code-to-archived-summary discrepancy; it has not been silently changed.
 
 **Revised assessment:** The historical return paths and all five supplied summary statistics are independently reproduced from the committed data and weights when the archived calculation convention is used. The historical raw-input availability limitation is resolved. The historical statistical test table has not yet been independently recalculated from its full underlying procedure, and the code's `ddof=1` convention should be reconciled with the archived `ddof=0` convention before describing the current script as an exact reproduction. No manuscript changes were made.
+
+
+## 9. RL seed-level reconciliation and CI status (22 December 2026)
+
+The archived seed-level evidence was rechecked against the manuscript's separate claims:
+
+| Evidence set | RL reward wins across 25 seeds | Paired Wilcoxon vs Black–Litterman | Interpretation |
+|---|---:|---:|---|
+| `results/rl/legacy_original_*` | 16/25 | 0.0667016 | Legacy random-stream protocol; not the manuscript's reported 17/25 and 0.045 |
+| `results/rl/crn_corrected_*` | 16/25 | 0.0421502 | Common-random-numbers protocol; supplementary corrected analysis, not a replacement for manuscript-era unpaired 180-episode test |
+
+Both seed-level files count a win by comparing each seed's mean episode reward across policies. They do not count cumulative-return wins. In the legacy archive, RL beats Black–Litterman on cumulative return in 9/25 seeds; in the CRN archive it does so in 0/25. This confirms that the reported win count depends on the metric and protocol and must be named explicitly.
+
+The manuscript separately reports 17/25 wins and nominal Wilcoxon p = 0.045 for 25 independent runs, while its Section 5.2 describes an unpaired comparison across 180 evaluation episodes. Neither archived seed-level set reproduces the 17/25 claim, and the seed-level p-values must not be substituted for the manuscript's episode-level test. The original 25-run per-seed observations and original 180-episode detail file tied to the manuscript run have not been identified. The supplied episode-detail and overall-summary files also fail to reconcile arithmetically, as documented in Section 7.
+
+**RL conclusion:** the manuscript's exact 17/25 and p = 0.045 claim remains unverified from currently archived evidence. Do not change it to 16/25, do not select whichever later protocol gives a more favourable p-value, and do not invent or tune runs to force agreement. The manuscript remains untouched; this is an explicit reproducibility limitation for author review.
+
+### Continuous integration
+
+GitHub Actions run [51085791563](https://github.com/AdityaTiwari-191223/risk-aware-portfolio-advisory/actions/runs/51085791563), triggered by commit `167616d418e8fbe98c23bbb104edf34ebd787535`, completed successfully. This verifies the configured CI test workflow for that commit; it does not establish numerical reproduction of every manuscript result.
