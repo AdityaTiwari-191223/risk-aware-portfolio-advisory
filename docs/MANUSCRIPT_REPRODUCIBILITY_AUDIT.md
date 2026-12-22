@@ -145,3 +145,24 @@ The uploaded `historical-backtest-summary.csv` contains 12 profile/method rows, 
 ### Consequence for reproducibility claims
 
 These additional files strengthen the evidence inventory and confirm that several artifacts exist, but they do not resolve the key RL mapping issue or supply the missing historical monthly-return input. Before combining the RL detail and summary, the authors should identify the exact run ID, metric aggregation formula, and evaluation protocol for each file. The manuscript remains unchanged.
+
+
+## 8. Historical input and weight artifacts subsequently supplied (22 December 2026)
+
+The authors subsequently supplied the raw monthly-return matrix, the profile/method average-weight matrix, the historical summary, the best-method-by-profile table, and backtest metadata. This **supersedes the earlier statement that the raw historical return input was unavailable to the audit**. These files are now available as author-supplied evidence, although they are not yet committed to the public repository.
+
+### Input checks
+
+- `monthly_asset_returns.csv`: 86 monthly observations, seven asset columns, dated 2019-02-01 through 2026-03-01; no missing values.
+- `backtest_metadata.json`: identifies VTI, VEA, BND, VNQ, GLD, BTC-USD and SHV, with monthly frequency and the stated 2019-01-01 to 2026-04-01 download window.
+- `average_weights_by_profile.csv`: 12 profile/method rows (three profiles × four methods); each seven-asset weight vector sums to 1.0.
+- `historical_backtest_summary.csv`: 12 profile/method rows.
+- `historical_backtest_best_by_profile.csv`: three profile-level selected methods. Each selected method agrees with the highest-Sharpe row in the supplied 12-row summary.
+
+### Independent calculation from the supplied returns and weights
+
+Using the seven supplied monthly return series and the matching profile/method weights, the terminal compounded total return and CAGR reproduce the supplied summary to floating-point precision across all 12 rows (maximum absolute differences approximately (9\times10^{-15}) and (6\times10^{-16}), respectively). Maximum drawdown magnitudes also reproduce to floating-point precision; the supplied summary stores drawdown as a negative value, whereas the current `path_stats()` implementation returns a positive magnitude.
+
+Annualized volatility and Sharpe do not match exactly. Across the 12 rows, the maximum absolute difference is approximately 0.000778 for annualized volatility and 0.00450 for Sharpe. The Sharpe comparison uses the repository's 2.5% annual risk-free rate. Since the return paths and drawdown reproduce but these two statistics do not, the precise volatility calculation or source-run implementation needs to be reconciled before claiming a complete historical-statistics reproduction.
+
+**Revised assessment:** The historical raw input and average weights are now available and the core compounded-return, CAGR and drawdown results are independently reproducible from them. The earlier claim that historical results could not be recalculated from supplied evidence is no longer applicable. Exact annualized-volatility and Sharpe reconciliation remains outstanding. To make this reproducible from a clean checkout, the authors should decide whether to include the raw input and weight files in the repository (subject to data-source/licensing review) or provide a versioned, immutable data archive with checksums. No manuscript changes were made.
