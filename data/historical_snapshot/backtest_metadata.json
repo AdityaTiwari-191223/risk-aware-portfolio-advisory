@@ -1,0 +1,14 @@
+{
+  "tickers": {
+    "US_Equity": "VTI",
+    "Intl_Equity": "VEA",
+    "Bonds": "BND",
+    "REITs": "VNQ",
+    "Gold": "GLD",
+    "Crypto": "BTC-USD",
+    "Cash": "SHV"
+  },
+  "start_date": "2019-01-01",
+  "end_date": "2026-04-01",
+  "frequency": "monthly"
+}
