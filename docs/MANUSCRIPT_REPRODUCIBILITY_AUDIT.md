@@ -147,22 +147,33 @@ The uploaded `historical-backtest-summary.csv` contains 12 profile/method rows, 
 These additional files strengthen the evidence inventory and confirm that several artifacts exist, but they do not resolve the key RL mapping issue or supply the missing historical monthly-return input. Before combining the RL detail and summary, the authors should identify the exact run ID, metric aggregation formula, and evaluation protocol for each file. The manuscript remains unchanged.
 
 
-## 8. Historical input and weight artifacts subsequently supplied (22 December 2026)
+## 8. Historical input and weight artifacts supplied and committed (22 December 2026)
 
-The authors subsequently supplied the raw monthly-return matrix, the profile/method average-weight matrix, the historical summary, the best-method-by-profile table, and backtest metadata. This **supersedes the earlier statement that the raw historical return input was unavailable to the audit**. These files are now available as author-supplied evidence, although they are not yet committed to the public repository.
+The authors supplied the raw monthly-return matrix, profile/method average-weight matrix, historical summary, best-method-by-profile table, and backtest metadata. All five files have since been committed to the public repository:
+
+- `data/historical_snapshot/monthly_asset_returns.csv`
+- `data/historical_snapshot/average_weights_by_profile.csv`
+- `data/historical_snapshot/backtest_metadata.json`
+- `results/historical/author_supplied_summary.csv`
+- `results/historical/author_supplied_best_by_profile.csv`
 
 ### Input checks
 
-- `monthly_asset_returns.csv`: 86 monthly observations, seven asset columns, dated 2019-02-01 through 2026-03-01; no missing values.
-- `backtest_metadata.json`: identifies VTI, VEA, BND, VNQ, GLD, BTC-USD and SHV, with monthly frequency and the stated 2019-01-01 to 2026-04-01 download window.
-- `average_weights_by_profile.csv`: 12 profile/method rows (three profiles × four methods); each seven-asset weight vector sums to 1.0.
-- `historical_backtest_summary.csv`: 12 profile/method rows.
-- `historical_backtest_best_by_profile.csv`: three profile-level selected methods. Each selected method agrees with the highest-Sharpe row in the supplied 12-row summary.
+- The monthly return matrix contains 86 observations, seven asset columns, dated 2019-02-01 through 2026-03-01, with no missing values.
+- Metadata identifies VTI, VEA, BND, VNQ, GLD, BTC-USD and SHV, monthly frequency, and a stated 2019-01-01 to 2026-04-01 download window. The CSV uses the corresponding descriptive asset names.
+- The average-weight file contains 12 profile/method rows (three profiles × four methods); each seven-asset weight vector sums to 1.0.
+- The supplied historical summary contains 12 profile/method rows. The best-method table selects the highest-Sharpe method for each profile in that summary.
 
 ### Independent calculation from the supplied returns and weights
 
-Using the seven supplied monthly return series and the matching profile/method weights, the terminal compounded total return and CAGR reproduce the supplied summary to floating-point precision across all 12 rows (maximum absolute differences approximately (9\times10^{-15}) and (6\times10^{-16}), respectively). Maximum drawdown magnitudes also reproduce to floating-point precision; the supplied summary stores drawdown as a negative value, whereas the current `path_stats()` implementation returns a positive magnitude.
+The supplied monthly returns and weights were independently combined to form each of the 12 fixed-weight return paths. Recalculation using the exact summary conventions reproduces all five supplied summary metrics:
 
-Annualized volatility and Sharpe do not match exactly. Across the 12 rows, the maximum absolute difference is approximately 0.000778 for annualized volatility and 0.00450 for Sharpe. The Sharpe comparison uses the repository's 2.5% annual risk-free rate. Since the return paths and drawdown reproduce but these two statistics do not, the precise volatility calculation or source-run implementation needs to be reconciled before claiming a complete historical-statistics reproduction.
+- Terminal compounded total return: maximum absolute difference (8.9\\times10^{-15}).
+- CAGR: maximum absolute difference (5.9\\times10^{-16}).
+- Annualized volatility: maximum absolute difference (1.4\\times10^{-16}).
+- Sharpe ratio: maximum absolute difference (3.3\\times10^{-15}), using the repository's 2.5% annual risk-free rate.
+- Maximum drawdown: maximum absolute difference (5.0\\times10^{-16}), represented as a negative drawdown in the supplied summary.
 
-**Revised assessment:** The historical raw input and average weights are now available and the core compounded-return, CAGR and drawdown results are independently reproducible from them. The earlier claim that historical results could not be recalculated from supplied evidence is no longer applicable. Exact annualized-volatility and Sharpe reconciliation remains outstanding. To make this reproducible from a clean checkout, the authors should decide whether to include the raw input and weight files in the repository (subject to data-source/licensing review) or provide a versioned, immutable data archive with checksums. No manuscript changes were made.
+The volatility reconciliation is important: the supplied summary uses the population standard deviation of monthly returns (`ddof=0`), while the current repository function `path_stats()` uses the sample standard deviation (`ddof=1`). This explains the earlier apparent volatility and Sharpe mismatch. The raw input and weights reproduce the supplied summary exactly when the summary's population-standard-deviation convention is applied. The current implementation's sample-standard-deviation convention therefore remains a code-to-archived-summary discrepancy; it has not been silently changed.
+
+**Revised assessment:** The historical return paths and all five supplied summary statistics are independently reproduced from the committed data and weights when the archived calculation convention is used. The historical raw-input availability limitation is resolved. The historical statistical test table has not yet been independently recalculated from its full underlying procedure, and the code's `ddof=1` convention should be reconciled with the archived `ddof=0` convention before describing the current script as an exact reproduction. No manuscript changes were made.
