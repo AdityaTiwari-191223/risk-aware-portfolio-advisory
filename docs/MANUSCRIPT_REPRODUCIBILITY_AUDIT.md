@@ -114,3 +114,34 @@ The RL command writes the 25-seed main-variant outputs under `results/rl/`. The 
 The repository supports execution of the core synthetic profiling, ablation and portfolio workflows; contains archived 25-seed RL and sensitivity outputs; and contains archived 86-month historical summary and statistical outputs. However, the archived RL runs materially differ from the manuscript's stated win-count/significance claim, and the historical raw return input is absent. These issues must be resolved before describing the entire manuscript as fully reproduced.
 
 **Do not claim full scientific reproducibility until the RL manuscript-to-run discrepancy is explained and the historical raw data or an appropriately versioned immutable snapshot is made available.**
+
+
+## 7. Additional author-supplied artifacts inspected (22 December 2026)
+
+The following files were supplied separately for this audit. They are not currently part of the repository tree, so their inspection does not make them available to a clean repository checkout.
+
+### Synthetic investor data
+
+- `synthetic_investor_profiles.csv` contains 3,000 rows and 24 columns, with 1,000 observations in each of the Conservative, Balanced and Aggressive classes.
+- Its companion `synthetic_investor_profiles_metadata.json` records seed 42, the feature groups, and the stated noisy latent-score/tercile generation approach.
+- The CSV schema includes the 20 investor features, three target allocation weights, and `Risk_Profile`. This is consistent with the previously described synthetic profiling input at the schema and class-count level.
+
+Two other supplied files are distinct datasets, not interchangeable copies of that 3,000-row file:
+- `user_data.csv`: 1,000 rows, 15 columns; class counts are Balanced 520, Conservative 438, Aggressive 42.
+- `user_risk_profiling_data.csv`: 1,000 rows, 11 columns; class counts are Conservative 351, Aggressive 332, Balanced 317.
+
+Their different schemas and label distributions mean they must not be silently substituted for the 3,000-row synthetic experiment. Their provenance and intended experimental roles are not established by the files inspected.
+
+### Supplied RL artifacts
+
+- `q_table.json` contains 38 state entries, consistent with the archived Q-table state-count description. This is a structural consistency check, not proof of the training run's provenance.
+- `rl_policy_detail.csv` contains 1,080 rows: 180 evaluation episodes for each of six methods.
+- `rl_policy_overall_summary.csv` contains six method-level rows, and `rl_policy_summary.csv` contains 18 method/profile rows.
+
+The supplied overall summary does **not** equal the arithmetic mean of the supplied episode-detail rows. For the RL policy, for example, the overall summary reports cumulative return 0.053479, Sharpe 0.499815 and average reward 0.030407, while the arithmetic means across the 180 `rl_policy` detail rows are 0.052442, 0.477370 and 0.030453, respectively. The discrepancy also occurs for the other methods. This may reflect a different aggregation definition or a different run; the supplied files do not identify which. Therefore the detail and summary files cannot currently be treated as one internally reconciled result set.
+
+The uploaded `historical-backtest-summary.csv` contains 12 profile/method rows, consistent in row count with the repository's archived historical summary. It is a summary, not the missing 86-month raw return matrix, and does not resolve the raw-input limitation above.
+
+### Consequence for reproducibility claims
+
+These additional files strengthen the evidence inventory and confirm that several artifacts exist, but they do not resolve the key RL mapping issue or supply the missing historical monthly-return input. Before combining the RL detail and summary, the authors should identify the exact run ID, metric aggregation formula, and evaluation protocol for each file. The manuscript remains unchanged.
