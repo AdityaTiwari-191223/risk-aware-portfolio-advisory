@@ -197,3 +197,18 @@ The manuscript separately reports 17/25 wins and nominal Wilcoxon p = 0.045 for 
 ### Continuous integration
 
 GitHub Actions run [51085791563](https://github.com/AdityaTiwari-191223/risk-aware-portfolio-advisory/actions/runs/51085791563), triggered by commit `167616d418e8fbe98c23bbb104edf34ebd787535`, completed successfully. This verifies the configured CI test workflow for that commit; it does not establish numerical reproduction of every manuscript result.
+
+## 10. Cost-50 sensitivity evidence (24 December 2026)
+
+Five author-supplied cost-50 sensitivity artifacts have been archived under `results/rl/sensitivity/cost50/`: evaluation-only per-seed results, summary and tests, plus retrained per-seed results and summary. These are supplementary 10-seed sensitivity experiments; they are not the manuscript's main 25-seed experiment and must not be substituted for it.
+
+| Cost-50 protocol | RL mean average reward | Black–Litterman mean average reward | RL minus BL | RL seed wins | Additional evidence |
+|---|---:|---:|---:|---:|---|
+| Evaluation-only | 0.0285152 | 0.0294423 | -0.0009271 | 2/10 | Supplied paired test: Wilcoxon p = 0.083984; bootstrap 95% interval [-0.0015912, -0.0001353] |
+| Retrained | 0.0298655 | 0.0294423 | +0.0004231 | 6/10 | No retrained inferential-test file was supplied; no p-value is asserted |
+
+For evaluation-only, mean cumulative return is 0.02354 for RL and 0.04772 for Black–Litterman; mean Sharpe is -0.21008 and -0.02958, respectively. For retrained, mean cumulative return is 0.03085 for RL and 0.04772 for Black–Litterman; mean Sharpe is -0.16025 and -0.02958, respectively. Thus, in both variants RL's mean cumulative return and mean Sharpe are below the Black–Litterman baseline in this sensitivity setting.
+
+The supplied evaluation-only and retrained summaries share the same baseline-method summary values, while RL values differ. This is consistent with a change to the RL policy/training condition, but the artifacts alone do not fully specify the operational difference. The two variants are therefore retained separately and not pooled. No missing retrained statistical test has been fabricated or inferred from the evaluation-only test file.
+
+**Cost-50 conclusion:** these supplementary results show protocol sensitivity and do not resolve the manuscript's main RL discrepancy (17/25 wins and p = 0.045). They should be described only as a separate 10-seed cost-50 sensitivity analysis. No manuscript changes were made.
