@@ -15,7 +15,7 @@ See [Architecture](docs/ARCHITECTURE.md) for the system overview and [Experiment
 
 ## Quick start
 
-Python 3.10–3.12 is supported.
+Python 3.10–3.12 is supported (Python 3.13 is not yet in the tested support matrix).
 
 ```bash
 python -m venv .venv
@@ -59,6 +59,7 @@ The real-data profiling check uses the Survey of Consumer Finances (SCF). The hi
 ├── results/                    Archived experiment tables and summary
 ├── scripts/                    Reproducible experiment entry points
 ├── src/suitability_advisor/     Installable research package
+├── legacy/                     Preserved early prototype (not used)
 ├── tests/                      Unit tests
 ├── .github/workflows/ci.yml    Continuous integration
 ├── CITATION.cff
@@ -75,9 +76,10 @@ These caveats are part of the research result, not implementation details to be 
 
 ## Reproducibility and current validation
 
-- Unit tests: **16 passed** in the local validation run (`PYTHONPATH=src python -m pytest -q`).
-- CI runs the test suite on Python 3.10 and 3.12.
+- GitHub Actions: **passed** on Python 3.10 and 3.12 for the current `main` commit.
+- Local validation previously reported **16 passed** (`PYTHONPATH=src python -m pytest -q`).
 - Archived experiment outputs are included; a fresh full regeneration of every experiment has not been claimed as part of this package validation.
+- The early Streamlit demo and obsolete root-level dependency file were removed because they imported the superseded code layout. The current supported interface is the reproducible command-line research pipeline.
 - External SCF and historical-market downloads require separate retrieval and are not bundled.
 
 See [Reproducibility](docs/REPRODUCIBILITY.md) for exact commands and known gaps. The manuscript-specific artifact mapping and unresolved reproduction gaps are documented in [Manuscript artifact recovery](docs/MANUSCRIPT_ARTIFACT_RECOVERY.md).
