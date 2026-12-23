@@ -7,7 +7,7 @@ name = "suitability-advisor"
 version = "1.0.0"
 description = "Suitability-aware portfolio advisory: investor profiling, portfolio construction and constrained reinforcement learning"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"
 license = { text = "MIT" }
 dependencies = ["numpy>=1.26", "pandas>=2.0", "scikit-learn>=1.3", "scipy>=1.11", "matplotlib>=3.8"]
 
