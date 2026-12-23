@@ -16,7 +16,7 @@ rl:
 realdata:
 	python scripts/run_real_data.py --download
 historical:
-	python scripts/run_historical.py
+	python scripts/run_historical.py --download
 report:
 	python scripts/make_report.py
 all: test robustness portfolio misclassification rl report
