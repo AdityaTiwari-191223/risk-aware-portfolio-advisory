@@ -212,3 +212,36 @@ For evaluation-only, mean cumulative return is 0.02354 for RL and 0.04772 for Bl
 The supplied evaluation-only and retrained summaries share the same baseline-method summary values, while RL values differ. This is consistent with a change to the RL policy/training condition, but the artifacts alone do not fully specify the operational difference. The two variants are therefore retained separately and not pooled. No missing retrained statistical test has been fabricated or inferred from the evaluation-only test file.
 
 **Cost-50 conclusion:** these supplementary results show protocol sensitivity and do not resolve the manuscript's main RL discrepancy (17/25 wins and p = 0.045). They should be described only as a separate 10-seed cost-50 sensitivity analysis. No manuscript changes were made.
+
+
+## 11. Additional RL sensitivity test files inspected (24 December 2026)
+
+The author supplied the contents of the following archived test files from the local `results/rl/` directory: `cost50_eval_only_tests.csv`, `cost50_retrained_tests.csv`, `cost50_retrained_thr01_tests.csv`, `cost50_retrained_thr03_tests.csv`, `crn_corrected_tests.csv`, `excess_cash_penalty_tests.csv`, `legacy_original_tests.csv`, `no_diversification_tests.csv`, `risk_x0.5_tests.csv`, `risk_x1.5_tests.csv`, and `turnover_x4_tests.csv`. These are author-provided console contents; the files have not yet been committed from the local directory in this update.
+
+All comparisons below are RL versus Black-Litterman and use the CSV's `mean_diff`, `p_wilcoxon`, `rl_first_seeds`, and `n_seeds` columns. The `rl_first_seeds` field is the per-seed avg_reward win count as defined by the current experiment code; it is not a cumulative-return win count.
+
+| Experiment | Seeds | RL avg_reward wins | Mean difference (RL - BL) | Paired Wilcoxon p |
+|---|---:|---:|---:|---:|
+| Legacy-original | 25 | 16/25 | +0.00047595 | 0.0667016 |
+| CRN-corrected | 25 | 16/25 | +0.00047459 | 0.0421502 |
+| Cost50 evaluation-only | 10 | 2/10 | -0.00092711 | 0.0839844 |
+| Cost50 retrained | 10 | 6/10 | +0.00042312 | 0.1933594 |
+| Cost50 retrained, threshold 0.1 | 10 | 7/10 | +0.00055233 | 0.0644531 |
+| Cost50 retrained, threshold 0.3 | 10 | 7/10 | +0.00046100 | 0.2324219 |
+| Excess-cash penalty | 10 | 5/10 | +0.00030579 | 0.5566406 |
+| No diversification | 10 | 0/10 | -0.00149486 | 0.0058594 |
+| Risk penalty x0.5 | 10 | 6/10 | +0.00002259 | 0.9218750 |
+| Risk penalty x1.5 | 10 | 6/10 | +0.00046476 | 0.2324219 |
+| Turnover penalty x4 | 10 | 4/10 | -0.00035786 | 0.1933594 |
+
+### Interpretation and limits
+
+- The newly supplied `cost50_retrained_tests.csv` closes the specific evidence gap noted in Section 10: for the 10-seed retrained cost-50 run, the paired Wilcoxon p-value is 0.1933594. Its bootstrap interval crosses zero ([-0.00006480, +0.00092297]); this comparison is not statistically significant at the 5% level.
+- The threshold-0.1 retrained variant has Wilcoxon p=0.0644531 and an interval that excludes zero only under the supplied bootstrap procedure; the paired Wilcoxon result is not significant at 5%. Do not selectively report only the bootstrap result.
+- The threshold-0.3, excess-cash, risk-penalty and turnover variants do not show statistically significant RL-vs-Black-Litterman paired Wilcoxon results at 5%.
+- The no-diversification variant has a negative mean difference and 0/10 RL avg_reward wins; its paired Wilcoxon p=0.0058594. This is evidence that this ablation condition is materially worse than Black-Litterman on the reported reward metric.
+- These sensitivity variants use 10 seeds and are distinct from the 25-seed main variants. They do not establish or reproduce the manuscript's 17/25 win count or its p=0.045 claim.
+- The supplied bootstrap p-values reported as 0.0 should be understood as rounded/output-limited values, not as proof that the true p-value is exactly zero.
+- The Holm/BH adjusted values are present in the supplied files. They do not change the central conclusion for RL versus Black-Litterman in these variants: none of the 10-seed sensitivity comparisons above has a paired Wilcoxon p-value below 0.05, except the no-diversification ablation, where RL performs worse.
+
+**Updated RL evidence conclusion:** the local archive contains a broader sensitivity-test suite than the subset previously committed. These results improve the evidence inventory but do not resolve the primary manuscript-to-run discrepancy. The exact manuscript-era run and its 180-episode test observations are still needed to verify 17/25 and p=0.045. The manuscript remains untouched.
