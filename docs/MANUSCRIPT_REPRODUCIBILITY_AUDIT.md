@@ -1,6 +1,6 @@
 # Manuscript-to-Code Reproducibility Audit
 
-**Scope:** Audit of the supplied anonymized manuscript against code and archived result artifacts present on `main`. The manuscript itself was not modified.
+**Scope:** Audit of the supplied manuscript against code and archived result artifacts present on `main`. The original manuscript was preserved byte-for-byte; a separate corrected working copy was prepared on 28 December 2026 (see Section 13).
 
 **Overall assessment: PARTIAL REPRODUCIBILITY WITH MATERIAL DISCREPANCIES.** The repository contains more archived experiment outputs than a prior audit recorded. However, archived CSVs are not the same as independent regeneration from original raw inputs and protocols.
 
@@ -267,4 +267,41 @@ The corrected and retraining files are byte-identical by SHA-256. None of the th
 
 The two 25-seed files were also checked against every baseline. In both `legacy_original_per_seed.csv` and `crn_corrected_per_seed.csv`, RL beats Black–Litterman on average reward in 16/25 seeds, with no ties. RL beats each of Defensive Shift, Heuristic, Mean Variance, and Risk Parity in 25/25 seeds. Those 25/25 comparisons are against different baselines and do not change the Black–Litterman result or substantiate a 17/25 claim against it.
 
-**Final RL assessment:** the available 180-episode datasets do not reproduce the manuscript's reported p=0.045, and the available 25-seed datasets do not reproduce its 17/25 RL-vs-Black–Litterman reward win count. The exact manuscript-era data/protocol underlying those two claims remains unidentified. Episode-level Mann–Whitney calculations are descriptive diagnostics only: repeated episodes may not be independent experimental units, so their p-values should not be treated as confirmatory inference without a justified sampling model. The archived paired seed-level analyses remain separately reported above. No manuscript content was changed.
+**Final RL assessment:** the available 180-episode datasets do not reproduce the manuscript's reported p=0.045, and the available 25-seed datasets do not reproduce its 17/25 RL-vs-Black–Litterman reward win count. The exact manuscript-era data/protocol underlying those two claims remains unidentified. Episode-level Mann–Whitney calculations are descriptive diagnostics only: repeated episodes may not be independent experimental units, so their p-values should not be treated as confirmatory inference without a justified sampling model. The archived paired seed-level analyses remain separately reported above. At the time of this 28 December audit, no manuscript content had yet been changed; see Section 13 for the subsequent corrected working copy.
+
+
+## 13. Corrected manuscript synchronized to the CRN evidence (28 December 2026)
+
+A separate corrected manuscript copy was prepared after the final local audit. The original source file was preserved byte-for-byte and was not overwritten.
+
+- Original source: `Suitability_Aware_Portfolio_Advisory_Final (hReport).docx`
+- Original SHA-256: `33e0cc53b947d19979231eb8ebbb3bf4388c8db12b44972dd434edcdcfb31957`
+- Corrected working copy: `Suitability_Aware_Portfolio_Advisory_CORRECTED_CRN.docx`
+- Corrected DOCX SHA-256: `69aa003af68de50342c81f972703517321cfbf953ecc32398be349cdd9210d1c`
+- Corrected review PDF SHA-256: `56da5c1882192fe9cf595d323850002b535780ad97aa2fc37de6a980f48483fc`
+
+### Primary RL result now reported in the corrected manuscript
+
+The corrected manuscript selects the documented CRN-corrected 25-seed experiment as its primary multi-seed robustness analysis. The per-seed outcomes are paired within each seed because the policies share the seed-specific simulation randomness. The repository artifacts are:
+
+- `results/rl/crn_corrected_per_seed.csv`
+- `results/rl/crn_corrected_summary.csv`
+- `results/rl/crn_corrected_tests.csv`
+
+For RL versus Black–Litterman on average composite reward:
+
+- RL has the higher reward in 16/25 seeds (64%; no ties).
+- Mean paired difference (RL minus Black–Litterman): +0.0004745919864.
+- 95% paired-bootstrap confidence interval: [0.0000661922, 0.0008687134].
+- Paired Wilcoxon signed-rank p-value: 0.0421502.
+- Holm-adjusted p-value across the five baseline comparisons: 0.0421502.
+
+The corrected manuscript explicitly limits this inference to the composite reward. The CRN seed-level summary reports mean cumulative return 0.0479958 for RL versus 0.0511674 for Black–Litterman; mean Sharpe ratio −0.0262557 versus −0.0029475; and mean turnover 0.1646309 versus 0.0223059. These descriptive summaries do not support a claim of superior raw or risk-adjusted investment performance for RL.
+
+### Manuscript sections and artwork updated
+
+The corrected copy updates the abstract and highlights; Section 6.4.1 and a new Table 7A; Figure 14(a) from 17/8 to 16/9; the Figure 14 caption to distinguish CRN seed counts from the archived single-policy sensitivity panels; Section 6.6's inferential hierarchy; the single-run RL significance table caption (Table 11); the results interpretation, Hypothesis 3 discussion, limitations and conclusion. The original archived Q-table evaluation in Table 7 remains unchanged and is explicitly distinguished from the multi-seed CRN result.
+
+The original 180-episode analysis remains a separate within-run comparison and is not treated as 180 independent training replications. The exact provenance of the original manuscript's 17/25 and p=0.045 claims was not recovered. The corrected copy does not pretend that the CRN experiment is the original manuscript-era run; it transparently replaces the unsupported claim with the best-documented corrected protocol in the repository.
+
+**Synchronization status:** the corrected manuscript's RL claims now match the archived CRN seed-level files and the distinction between single-policy and multi-seed results is recorded here. The DOCX itself is retained as a separate author working artifact rather than added to the public code repository. The original manuscript remains preserved.
