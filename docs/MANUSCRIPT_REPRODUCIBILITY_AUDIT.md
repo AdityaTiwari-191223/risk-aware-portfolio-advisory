@@ -1,6 +1,6 @@
 # Manuscript-to-Code Reproducibility Audit
 
-**Scope:** Audit of the supplied manuscript against code and archived result artifacts present on `main`. The original manuscript was preserved byte-for-byte; a separate corrected working copy was prepared on 28 December 2026 (see Section 13).
+**Scope:** Audit of the supplied manuscript against code and archived result artifacts present on `main`. The original manuscript was preserved byte-for-byte. A separately corrected and cross-checked working copy was prepared on 28 December 2026 (see Section 13).
 
 **Overall assessment: PARTIAL REPRODUCIBILITY WITH MATERIAL DISCREPANCIES.** The repository contains more archived experiment outputs than a prior audit recorded. However, archived CSVs are not the same as independent regeneration from original raw inputs and protocols.
 
@@ -181,7 +181,7 @@ The supplied monthly returns and weights were independently combined to form eac
 
 The volatility reconciliation is important: the supplied summary uses the population standard deviation of monthly returns (`ddof=0`), while the current repository function `path_stats()` uses the sample standard deviation (`ddof=1`). This explains the earlier apparent volatility and Sharpe mismatch. The raw input and weights reproduce the supplied summary exactly when the summary's population-standard-deviation convention is applied. The current implementation's sample-standard-deviation convention therefore remains a code-to-archived-summary discrepancy; it has not been silently changed.
 
-**Revised assessment:** The historical return paths and all five supplied summary statistics are independently reproduced from the committed data and weights when the archived calculation convention is used. The historical raw-input availability limitation is resolved. The historical statistical test table has not yet been independently recalculated from its full underlying procedure, and the code's `ddof=1` convention should be reconciled with the archived `ddof=0` convention before describing the current script as an exact reproduction. No manuscript changes were made.
+**Revised assessment:** The historical return paths and all five supplied summary statistics are independently reproduced from the committed data and weights when the archived calculation convention is used. The historical raw-input availability limitation is resolved. The historical statistical test table has not yet been independently recalculated from its full underlying procedure, and the code's `ddof=1` convention should be reconciled with the archived `ddof=0` convention before describing the current script as an exact reproduction. No manuscript changes had been made at the time of this earlier sensitivity audit; see Section 13 for the later corrected copy.
 
 
 ## 9. RL seed-level reconciliation and CI status (22 December 2026)
@@ -197,7 +197,7 @@ Both seed-level files count a win by comparing each seed's mean episode reward a
 
 The manuscript separately reports 17/25 wins and nominal Wilcoxon p = 0.045 for 25 independent runs, while its Section 5.2 describes an unpaired comparison across 180 evaluation episodes. Neither archived seed-level set reproduces the 17/25 claim, and the seed-level p-values must not be substituted for the manuscript's episode-level test. The original 25-run per-seed observations and original 180-episode detail file tied to the manuscript run have not been identified. The supplied episode-detail and overall-summary files also fail to reconcile arithmetically, as documented in Section 7.
 
-**RL conclusion:** the manuscript's exact 17/25 and p = 0.045 claim remains unverified from currently archived evidence. Do not change it to 16/25, do not select whichever later protocol gives a more favourable p-value, and do not invent or tune runs to force agreement. The manuscript remains untouched; this is an explicit reproducibility limitation for author review.
+**RL conclusion:** the manuscript's exact 17/25 and p = 0.045 claim remains unverified from currently archived evidence. Do not change it to 16/25, do not select whichever later protocol gives a more favourable p-value, and do not invent or tune runs to force agreement. At the time of this earlier audit entry, the manuscript had not yet been corrected; see Section 13 for the subsequent separate corrected copy.
 
 ### Continuous integration
 
@@ -249,7 +249,7 @@ All comparisons below are RL versus Black-Litterman and use the CSV's `mean_diff
 - The supplied bootstrap p-values reported as 0.0 should be understood as rounded/output-limited values, not as proof that the true p-value is exactly zero.
 - The Holm/BH adjusted values are present in the supplied files. They do not change the central conclusion for RL versus Black-Litterman in these variants: none of the 10-seed sensitivity comparisons above has a paired Wilcoxon p-value below 0.05, except the no-diversification ablation, where RL performs worse.
 
-**Updated RL evidence conclusion:** the broader sensitivity-test suite is now present in the repository and its test CSV contents have been checked against the author-supplied values. These results improve the public evidence inventory but do not resolve the primary manuscript-to-run discrepancy. The exact manuscript-era run and its 180-episode test observations are still needed to verify 17/25 and p=0.045. The manuscript remains untouched.
+**Updated RL evidence conclusion:** the broader sensitivity-test suite is now present in the repository and its test CSV contents have been checked against the author-supplied values. These results improve the public evidence inventory but do not resolve the primary manuscript-to-run discrepancy. The exact manuscript-era run and its 180-episode test observations are still needed to verify 17/25 and p=0.045. The original manuscript remained untouched; a separate corrected copy is documented in Section 13.
 
 
 
@@ -276,9 +276,10 @@ A separate corrected manuscript copy was prepared after the final local audit. T
 
 - Original source: `Suitability_Aware_Portfolio_Advisory_Final (hReport).docx`
 - Original SHA-256: `33e0cc53b947d19979231eb8ebbb3bf4388c8db12b44972dd434edcdcfb31957`
-- Corrected working copy: `Suitability_Aware_Portfolio_Advisory_CORRECTED_CRN.docx`
-- Corrected DOCX SHA-256: `69aa003af68de50342c81f972703517321cfbf953ecc32398be349cdd9210d1c`
-- Corrected review PDF SHA-256: `56da5c1882192fe9cf595d323850002b535780ad97aa2fc37de6a980f48483fc`
+- Corrected working copy: `Suitability_Aware_Portfolio_Advisory_CORRECTED_AUDITED.docx`
+- Corrected DOCX SHA-256: `bbf47793709442ca25e0e69a9255b5c10447f841b3161b39e06ee11445871d6d`
+- Corrected review PDF SHA-256: `9f116782ddae82ad23697b0b30371d2c564dde2c3444ef862b9a869c51ada9fc`
+- Render check: 28-page A4 PDF produced from the corrected DOCX.
 
 ### Primary RL result now reported in the corrected manuscript
 
@@ -337,3 +338,18 @@ The first corrected draft recorded in Section 13 was superseded by a broader man
 - References, DOI/URL validity, journal formatting, and every figure's underlying source data have not yet received a complete editorial audit.
 
 **Status:** the audited review copy corrects the verifiable numerical and provenance issues found in this pass, but it is an author-review draft, not a submission-ready or fully reproducible manuscript. Do not overwrite the original manuscript or represent the remaining gaps as closed.
+
+
+### Full manuscript-to-repository cross-check additions (28 December 2026)
+
+The corrected working copy was further checked against the committed output files and updated beyond the RL section:
+
+- **Historical input window:** the committed `data/historical_snapshot/monthly_asset_returns.csv` contains 86 observations, first dated 2019-02-01 and last dated 2026-03-01. Manuscript references and the evaluation-design figure were corrected from January 2019–April 2026 to February 2019–March 2026.
+- **Historical summary table and figure:** Table 9 and Figure 15 were updated from `results/historical/summary.csv`. The reported highest-Sharpe methods are mean-variance (aggressive), risk parity (balanced), and risk parity (conservative). The corrected values are respectively CAGR/Sharpe/max-drawdown 0.1199/0.7817/0.2194, 0.1053/0.7456/0.1824, and 0.0695/0.6874/0.1224.
+- **Policy-selection table:** Table 8 and the evaluation-design figure were reconciled to `results/rl/policy_by_profile_momentum.csv`. The table now labels falling, flat, and rising momentum bins and reports the archived top-policy shares; it no longer presents the old balanced/sideways 69% entry.
+- **Historical inference notes:** the manuscript now flags rows where the paired-bootstrap interval and Wilcoxon test disagree at the 5% level rather than implying that the two procedures always agree.
+- **RL methodology:** the methods section now distinguishes the original 180-episode single-policy evaluation from the primary 25-seed CRN robustness analysis. The episode-level comparison is supplementary and is not treated as 180 independent training replications.
+
+The following repository outputs were checked directly: `results/rl/crn_corrected_summary.csv`, `results/rl/crn_corrected_tests.csv`, `results/rl/policy_by_profile_momentum.csv`, `results/historical/summary.csv`, `results/historical/tests.csv`, `results/portfolio/portfolio_summary.csv`, `results/portfolio/portfolio_tests.csv`, `results/SUMMARY.md`, and the committed historical monthly-return snapshot. The CRN result table reports the exact paired reward difference +0.0004745919864, 95% paired-bootstrap CI [0.0000661922, 0.0008687134], paired Wilcoxon p=0.0421502, and Holm-adjusted p=0.0421502.
+
+**Remaining author checks before journal submission:** verify all reference metadata/DOIs and source-to-claim citations; confirm that all graphical artwork and equations are publication-ready at final Elsevier layout; and review the final submission files and declarations. This cross-check does not claim that every literature statement or external citation has been independently revalidated. The corrected manuscript is a working draft, not a guarantee of journal compliance or acceptance.
