@@ -75,7 +75,7 @@ These values match the manuscript's Table 7 RL row exactly at the reported preci
 
 Archived files `results/historical/summary.csv` and `results/historical/tests.csv` exist. The summary contains 12 profile/method rows and reports 86 monthly observations. The downloader script documents seven instruments (VTI, VEA, BND, VNQ, GLD, BTC-USD, SHV), monthly adjusted prices, January 2019 through April 2026, and writes raw returns to `data/raw/monthly_returns.csv`.
 
-The raw monthly-return input is not bundled in the repository. The archived summary/test CSVs therefore document prior results, but do not permit independent recalculation of the historical portfolio return path from the raw observations.
+The raw monthly-return input and average-weight matrix were subsequently supplied and committed (see Section 8). The original historical summary/test CSVs remain archived; the return-path summary metrics have been independently recalculated under the archived convention, while the full statistical test procedure remains to be independently checked.
 
 **Assessment:** Historical summary and statistical outputs are archived; raw market input is absent, so the exact historical run is not independently reproducible from the repository alone.
 
@@ -90,8 +90,8 @@ The raw monthly-return input is not bundled in the repository. The archived summ
 | RL paired significance claim | Archived avg_reward Wilcoxon p-values 0.06670 (legacy) and 0.04215 (CRN-corrected) vs Black-Litterman | Manuscript's p=0.045 is close to, but not identical with, CRN result; mapping unresolved |
 | RL decision policy | Profile/momentum policy summary exists | Archived summary available; full decision trace not audited |
 | RL sensitivity | Multiple 10-seed CSV sets exist | Archived sensitivity evidence; not full 25-seed reproduction |
-| Historical performance | 86-month summary and tests exist | Archived summary; raw monthly returns missing |
-| Historical statistical tests | Historical test CSV exists | Archived test outputs; raw input unavailable for independent recalculation |
+| Historical performance | 86-month raw monthly-return snapshot and weights are committed; five summary metrics independently recalculate under the archived convention | Return-path metrics reproduced; statistical test table and ddof convention still need reconciliation |
+| Historical statistical tests | Historical test CSV and raw return/weight snapshots exist | Test table has not yet been independently recalculated from its full underlying procedure |
 | All publication figures/tables | Several archived outputs exist; full figure-by-figure comparison incomplete | Not fully audited |
 
 ## 4. Reproduction and evidence limitations
@@ -145,7 +145,7 @@ Their different schemas and label distributions mean they must not be silently s
 
 The supplied overall summary does **not** equal the arithmetic mean of the supplied episode-detail rows. For the RL policy, for example, the overall summary reports cumulative return 0.053479, Sharpe 0.499815 and average reward 0.030407, while the arithmetic means across the 180 `rl_policy` detail rows are 0.052442, 0.477370 and 0.030453, respectively. The discrepancy also occurs for the other methods. This may reflect a different aggregation definition or a different run; the supplied files do not identify which. Therefore the detail and summary files cannot currently be treated as one internally reconciled result set.
 
-The uploaded `historical-backtest-summary.csv` contains 12 profile/method rows, consistent in row count with the repository's archived historical summary. It is a summary, not the missing 86-month raw return matrix, and does not resolve the raw-input limitation above.
+The uploaded `historical-backtest-summary.csv` contains 12 profile/method rows, consistent in row count with the repository's archived historical summary. It is a summary rather than the raw return matrix; the raw input and weights were supplied separately and are documented in Section 8.
 
 ### Consequence for reproducibility claims
 
