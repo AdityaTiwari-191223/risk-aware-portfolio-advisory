@@ -305,3 +305,35 @@ The corrected copy updates the abstract and highlights; Section 6.4.1 and a new 
 The original 180-episode analysis remains a separate within-run comparison and is not treated as 180 independent training replications. The exact provenance of the original manuscript's 17/25 and p=0.045 claims was not recovered. The corrected copy does not pretend that the CRN experiment is the original manuscript-era run; it transparently replaces the unsupported claim with the best-documented corrected protocol in the repository.
 
 **Synchronization status:** the corrected manuscript's RL claims now match the archived CRN seed-level files and the distinction between single-policy and multi-seed results is recorded here. The DOCX itself is retained as a separate author working artifact rather than added to the public code repository. The original manuscript remains preserved.
+
+
+## 14. Full manuscript cross-check and audited review copy (28 December 2026)
+
+The first corrected draft recorded in Section 13 was superseded by a broader manuscript-to-artifact cross-check. The original source manuscript remains preserved byte-for-byte.
+
+- Original manuscript SHA-256: `33e0cc53b947d19979231eb8ebbb3bf4388c8db12b44972dd434edcdcfb31957`
+- Audited review DOCX: `Suitability_Aware_Portfolio_Advisory_CORRECTED_FINAL_REVIEW.docx`
+- Audited review DOCX SHA-256: `ca1ca4e7c124ac6c1bdf4701bc8be16e295446acbfd449d915aecff3e3ad5abb`
+- Audited review PDF SHA-256: `c81860dc423a46523a3b6a57bd24e829d514bbdf47b888bc558bc0a1abf5a5f5`
+- Render check: 28-page A4 PDF produced from the audited DOCX.
+
+### Verified updates
+
+1. **CRN seed-level RL result:** the manuscript's new Table 7A and abstract use the archived `crn_corrected_*.csv` outputs. RL exceeds Black–Litterman on mean composite reward in 16/25 seeds; mean paired difference +0.0004745919864; 95% paired-bootstrap CI [0.0000661922, 0.0008687134]; paired Wilcoxon p=0.0421502 and Holm-adjusted p=0.0421502. The paper explicitly does not claim higher cumulative return or Sharpe for RL.
+2. **Cost sensitivity:** the unsupported earlier single-run slippage figures were removed. Section 6.4.2 now reports the two separate 10-seed 50-basis-point CRN variants from `cost50_eval_only_*.csv` and `cost50_retrained_*.csv`. Evaluation-only RL-vs-BL reward difference is -0.0009271 (95% CI [-0.0015912,-0.0001353], Wilcoxon p=0.0839844; 2/10 reward wins). Retrained reward difference is +0.0004231 (95% CI [-0.0000648,+0.0009230], p=0.1933594; 6/10 wins). Both variants show lower RL cumulative return and Sharpe than BL.
+3. **Policy-choice table:** Table 8 now matches `results/rl/policy_by_profile_momentum.csv` for the canonical seed-42 run. Its columns are falling, flat and rising momentum; volatility and drawdown bins are pooled. The manuscript no longer presents these as bullish/sideways/bearish hidden regimes.
+4. **Historical date range:** the committed `data/historical_snapshot/monthly_asset_returns.csv` contains 86 observations from 2019-02-01 through 2026-03-01. The manuscript's observation-period statements and Figure 15 caption were changed to February 2019–March 2026. The metadata still declares January 2019–April 2026; the two boundary months are absent from the CSV, and this metadata discrepancy is explicitly disclosed.
+5. **Portfolio inference:** the manuscript's portfolio-comparison table was checked against `results/portfolio/portfolio_tests.csv`; the reported paired differences and confidence intervals align with the archived target-distance comparisons.
+6. **Historical table provenance:** Table 9 matches `results/historical/author_supplied_summary.csv`. However, `results/historical/summary.csv` is a separate output with different profile rankings (risk parity has the highest Sharpe in all three profiles). The two historical summaries have not been reconciled. The manuscript now labels Table 9 as author-supplied and explicitly discloses the discrepancy; the historical ranking is provisional.
+7. **Historical tests:** the monthly-return comparison table is consistent with `results/historical/tests.csv`; the Sharpe comparison values are also retained as a distinct part of that archived test output. They should not be interpreted as resolving the Table 9 summary conflict.
+8. **Data availability:** the statement was updated to remove the obsolete Streamlit demo and root-level `requirements.txt` references and to point to the current `pyproject.toml` and archived data/result files.
+
+### Remaining limits — not yet submission-ready
+
+- The original 180-episode RL inferential input is not committed to the public repository. Local episode-detail files supplied during the audit do not reproduce the manuscript's original p=0.045; the episode-level table remains a within-run analysis and must not be treated as independent training replications.
+- The original provenance for 17/25 and p=0.045 remains unidentified. The manuscript now reports the documented CRN result separately and does not claim that it is the original manuscript-era run.
+- The two historical summary outputs and the metadata-versus-observed-date discrepancy remain unresolved at source level. Table 9 is transparently attributed to the author-supplied archive rather than silently replaced with the different current-run output.
+- The original data behind the historical figure and the archived single-run RL figures are not all available as a single reproducible source bundle. Figure 14 was rebuilt from the CRN reward and turnover evidence; other figures still require source-data/visual reconciliation.
+- References, DOI/URL validity, journal formatting, and every figure's underlying source data have not yet received a complete editorial audit.
+
+**Status:** the audited review copy corrects the verifiable numerical and provenance issues found in this pass, but it is an author-review draft, not a submission-ready or fully reproducible manuscript. Do not overwrite the original manuscript or represent the remaining gaps as closed.
