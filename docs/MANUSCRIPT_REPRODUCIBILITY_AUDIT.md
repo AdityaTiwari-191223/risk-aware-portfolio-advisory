@@ -250,3 +250,21 @@ All comparisons below are RL versus Black-Litterman and use the CSV's `mean_diff
 - The Holm/BH adjusted values are present in the supplied files. They do not change the central conclusion for RL versus Black-Litterman in these variants: none of the 10-seed sensitivity comparisons above has a paired Wilcoxon p-value below 0.05, except the no-diversification ablation, where RL performs worse.
 
 **Updated RL evidence conclusion:** the broader sensitivity-test suite is now present in the repository and its test CSV contents have been checked against the author-supplied values. These results improve the public evidence inventory but do not resolve the primary manuscript-to-run discrepancy. The exact manuscript-era run and its 180-episode test observations are still needed to verify 17/25 and p=0.045. The manuscript remains untouched.
+
+
+
+## 12. Final local audit of RL episode-level and seed-level files (28 December 2026)
+
+The author inspected all three local 1,080-row episode-detail files under `results/manuscript_reproduction/rl/`, `rl_corrected/`, and `rl_retraining/`. Each contains 180 episodes for each of six methods and has no seed column. Their SHA-256 hashes and unpaired two-sided Mann–Whitney comparisons of RL versus Black–Litterman were:
+
+| Episode-detail file | SHA-256 | Average-reward means (RL / BL) | Mann–Whitney p |
+|---|---|---:|---:|
+| Original `rl` | `8cf29fcf2f898098035c485e9463951b2371da1463eafec5d51466030eb35afc` | 0.030453 / 0.029999 | 0.167877 |
+| `rl_corrected` | `2d47a764f781392fa231ba92ebb77dfafb2038783334f55375e270fc21ad578a` | 0.030222 / 0.029999 | 0.286391 |
+| `rl_retraining` | `2d47a764f781392fa231ba92ebb77dfafb2038783334f55375e270fc21ad578a` | 0.030222 / 0.029999 | 0.286391 |
+
+The corrected and retraining files are byte-identical by SHA-256. None of the three average-reward tests reproduces p=0.045. The author also checked the other available metrics. None of the performance metrics (cumulative/annualized return, volatility, Sharpe, or drawdown) produced p=0.045. RL turnover was substantially higher than Black–Litterman in all three files; the displayed p=0.000000 is rounded and should not be interpreted as an exact zero.
+
+The two 25-seed files were also checked against every baseline. In both `legacy_original_per_seed.csv` and `crn_corrected_per_seed.csv`, RL beats Black–Litterman on average reward in 16/25 seeds, with no ties. RL beats each of Defensive Shift, Heuristic, Mean Variance, and Risk Parity in 25/25 seeds. Those 25/25 comparisons are against different baselines and do not change the Black–Litterman result or substantiate a 17/25 claim against it.
+
+**Final RL assessment:** the available 180-episode datasets do not reproduce the manuscript's reported p=0.045, and the available 25-seed datasets do not reproduce its 17/25 RL-vs-Black–Litterman reward win count. The exact manuscript-era data/protocol underlying those two claims remains unidentified. Episode-level Mann–Whitney calculations are descriptive diagnostics only: repeated episodes may not be independent experimental units, so their p-values should not be treated as confirmatory inference without a justified sampling model. The archived paired seed-level analyses remain separately reported above. No manuscript content was changed.
