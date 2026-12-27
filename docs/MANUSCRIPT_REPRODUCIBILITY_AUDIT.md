@@ -39,7 +39,7 @@ The stored CSVs include investor-level statistical comparison summaries. The ful
 
 **Assessment:** Synthetic portfolio results reproduced in the completed run; archived statistical summaries exist. Exact raw-observation regeneration and full manuscript table reconciliation remain to be confirmed.
 
-### Reinforcement learning: archived 25-seed runs
+### Reinforcement learning: archived Q-table evaluation and seed-level experiments
 
 The repository contains `results/rl/legacy_original_per_seed.csv`, `legacy_original_summary.csv`, and `legacy_original_tests.csv`, plus corresponding `crn_corrected_*.csv` files. `scripts/run_rl.py` documents a 25-seed main protocol (700 training episodes, 180 evaluation episodes, 24-step horizon).
 
@@ -54,11 +54,16 @@ The archived paired-test CSVs report:
 - Legacy-original RL vs Black-Litterman: mean average-reward difference 0.00047595; Wilcoxon p=0.06670.
 - CRN-corrected RL vs Black-Litterman: mean average-reward difference 0.00047459; Wilcoxon p=0.04215.
 
-The manuscript's stated 17/25 count and p=0.045 do not exactly match these archived results. The p-value is near the CRN-corrected result but is not identical; the win count is 16/25 in both current archived runs. The exact manuscript protocol, metric, comparator, and source run must be traced before deciding whether this is a manuscript inconsistency or whether another original run exists. Do not substitute one run for another or silently change manuscript claims.
+The manuscript's stated 17/25 count and p=0.045 do not exactly match these archived seed-level results. The manuscript separately describes an unpaired comparison across 180 evaluation episodes. The original 25-run per-seed observations and original 180-episode detail file tied to the manuscript's statistical claim have not yet been identified. Do not substitute one run or test for another.
 
-The archived Q-table evaluation separately reproduced Table 7 overall RL metrics to four decimal places (cumulative return 0.053479; Sharpe 0.499815; average reward 0.030407). This evaluates a saved policy; it does not prove the training experiment.
+**Archived Q-table / Table 7 verification (author-supplied Claude diagnostic, 28 December 2026):** The original ZIP's archived Q-table and the GitHub archived Q-table both contain 38 states and have the same reported SHA-256 prefix, `219d01675e23`. Claude's comparison reported the two files as byte-identical. Evaluating either archived Q-table produced the same RL metrics:
+- Cumulative return: 0.0535
+- Sharpe ratio: 0.4998
+- Average reward: 0.0304
 
-**Assessment:** 25-seed archived outputs exist, but material differences from the manuscript's stated win count/p-value require resolution. Full independent rerun from a clean environment has not been established by the archived files alone.
+These values match the manuscript's Table 7 RL row exactly at the reported precision. The diagnostic also evaluated newly retrained policies: the 700-episode run (hash prefix `354cff6b9bf4`) produced 0.0537 / 0.4863 / 0.0302, and the 800-episode run (hash prefix `31a84fa477bb`) produced 0.0555 / 0.5321 / 0.0284. Both differed from the archived policy. These retrained runs are distinct policies and do not invalidate the archived-policy evaluation.
+
+**Assessment:** Table 7's archived-policy RL row is now reproduced by the original archived Q-table, and the ZIP and GitHub copies are reported identical. This verifies the saved-policy evaluation, not the provenance or statistical validity of the training experiment. The separate manuscript claim of 17/25 wins and p=0.045 remains unresolved.
 
 ### RL policy decisions and sensitivity
 
@@ -80,7 +85,7 @@ The raw monthly-return input is not bundled in the repository. The archived summ
 |---|---|---|
 | Synthetic profiling / ablation | Reproduction execution and archived tables | Reproduced |
 | Synthetic portfolio allocation | Reproduction execution and archived summaries/tests | Reproduced at summary level |
-| Table 7 archived Q-table metrics | Saved Q-table evaluation matches rounded metrics | Evaluation reproduced; training not proven |
+| Table 7 archived Q-table metrics | Original ZIP and GitHub Q-tables reported byte-identical; both evaluate to 0.0535 / 0.4998 / 0.0304 | Exact rounded Table 7 RL row reproduced from archived policy |
 | 25-seed RL win-count claim | Code defines wins by avg_reward; both archived tests report 16/25. Cumulative-return wins are 9/25 (legacy) and 0/25 (CRN) | Manuscript's 17/25 remains unmatched |
 | RL paired significance claim | Archived avg_reward Wilcoxon p-values 0.06670 (legacy) and 0.04215 (CRN-corrected) vs Black-Litterman | Manuscript's p=0.045 is close to, but not identical with, CRN result; mapping unresolved |
 | RL decision policy | Profile/momentum policy summary exists | Archived summary available; full decision trace not audited |
@@ -92,7 +97,7 @@ The raw monthly-return input is not bundled in the repository. The archived summ
 ## 4. Reproduction and evidence limitations
 
 1. Archived result CSVs are evidence that outputs were saved, not proof that they were generated by the exact manuscript version or protocol.
-2. The raw historical monthly-return input is not included, preventing independent recomputation of historical summaries and tests.
+2. The raw historical monthly-return input is not included in the repository. (See Section 8 for the later-supplied snapshot and its independent metric reconciliation.)
 3. The RL per-seed files contain two different 25-seed experiment variants. Their different outcomes must remain distinct.
 4. The manuscript's reported RL win count and significance claim need a precise mapping to a specific archived run and metric; current evidence does not establish that mapping.
 5. Statistical test outputs should be recalculated from the underlying per-seed/per-investor/per-month observations when available. Summary CSVs alone are insufficient for a full independent audit.
@@ -111,9 +116,9 @@ The RL command writes the 25-seed main-variant outputs under `results/rl/`. The 
 
 ## 6. Final conclusion
 
-The repository supports execution of the core synthetic profiling, ablation and portfolio workflows; contains archived 25-seed RL and sensitivity outputs; and contains archived 86-month historical summary and statistical outputs. However, the archived RL runs materially differ from the manuscript's stated win-count/significance claim, and the historical raw return input is absent. These issues must be resolved before describing the entire manuscript as fully reproduced.
+The repository supports execution of the core synthetic profiling, ablation and portfolio workflows; contains archived 25-seed RL and sensitivity outputs; contains an archived Q-table that reproduces the manuscript's Table 7 RL row at the reported precision; and contains archived 86-month historical summary and statistical outputs. The manuscript's separate 17/25 RL win-count and p=0.045 significance claims remain unverified against the archived seed-level runs. The historical raw input and weights have been supplied and committed (see Section 8), and the five historical summary metrics reproduce under the archived population-standard-deviation convention. The historical statistical test table and the code's ddof convention still require reconciliation.
 
-**Do not claim full scientific reproducibility until the RL manuscript-to-run discrepancy is explained and the historical raw data or an appropriately versioned immutable snapshot is made available.**
+**Do not claim full scientific reproducibility until the manuscript-era RL training/statistical protocol is traced, the historical test table is independently recalculated, and the full publication tables/figures are reconciled.**
 
 
 ## 7. Additional author-supplied artifacts inspected (22 December 2026)
@@ -168,11 +173,11 @@ The authors supplied the raw monthly-return matrix, profile/method average-weigh
 
 The supplied monthly returns and weights were independently combined to form each of the 12 fixed-weight return paths. Recalculation using the exact summary conventions reproduces all five supplied summary metrics:
 
-- Terminal compounded total return: maximum absolute difference (8.9\\times10^{-15}).
-- CAGR: maximum absolute difference (5.9\\times10^{-16}).
-- Annualized volatility: maximum absolute difference (1.4\\times10^{-16}).
-- Sharpe ratio: maximum absolute difference (3.3\\times10^{-15}), using the repository's 2.5% annual risk-free rate.
-- Maximum drawdown: maximum absolute difference (5.0\\times10^{-16}), represented as a negative drawdown in the supplied summary.
+- Terminal compounded total return: maximum absolute difference (8.9\times10^{-15}).
+- CAGR: maximum absolute difference (5.9\times10^{-16}).
+- Annualized volatility: maximum absolute difference (1.4\times10^{-16}).
+- Sharpe ratio: maximum absolute difference (3.3\times10^{-15}), using the repository's 2.5% annual risk-free rate.
+- Maximum drawdown: maximum absolute difference (5.0\times10^{-16}), represented as a negative drawdown in the supplied summary.
 
 The volatility reconciliation is important: the supplied summary uses the population standard deviation of monthly returns (`ddof=0`), while the current repository function `path_stats()` uses the sample standard deviation (`ddof=1`). This explains the earlier apparent volatility and Sharpe mismatch. The raw input and weights reproduce the supplied summary exactly when the summary's population-standard-deviation convention is applied. The current implementation's sample-standard-deviation convention therefore remains a code-to-archived-summary discrepancy; it has not been silently changed.
 
@@ -207,7 +212,7 @@ Five author-supplied cost-50 sensitivity artifacts have been archived under `res
 | Evaluation-only | 0.0285152 | 0.0294423 | -0.0009271 | 2/10 | Supplied paired test: Wilcoxon p = 0.083984; bootstrap 95% interval [-0.0015912, -0.0001353] |
 | Retrained | 0.0298655 | 0.0294423 | +0.0004231 | 6/10 | No retrained inferential-test file was supplied; no p-value is asserted |
 
-For evaluation-only, mean cumulative return is 0.02354 for RL and 0.04772 for Black–Litterman; mean Sharpe is -0.21008 and -0.02958, respectively. For retrained, mean cumulative return is 0.03085 for RL and 0.04772 for Black–Litterman; mean Sharpe is -0.16025 and -0.02958, respectively. Thus, in both variants RL's mean cumulative return and mean Sharpe are below the Black–Litterman baseline in this sensitivity setting.
+For evaluation-only, mean cumulative return is 0.02354 for RL and 0.04772 for Black–Litterman; mean Sharpe is -0.21008 and -0.02958, respectively. For retrained, mean cumulative return is 0.03085 and 0.04772, respectively; mean Sharpe is -0.16025 and -0.02958, respectively. Thus, in both variants RL's mean cumulative return and mean Sharpe are below the Black–Litterman baseline in this sensitivity setting.
 
 The supplied evaluation-only and retrained summaries share the same baseline-method summary values, while RL values differ. This is consistent with a change to the RL policy/training condition, but the artifacts alone do not fully specify the operational difference. The two variants are therefore retained separately and not pooled. No missing retrained statistical test has been fabricated or inferred from the evaluation-only test file.
 
