@@ -39,6 +39,17 @@ python scripts/make_report.py
 
 The RL experiments are computationally heavier. The main protocols use 25 seeds; sensitivity variants use fewer seeds to control runtime. Generated tables are written under `results/`.
 
+## Interactive research demo
+
+A local Streamlit walkthrough is available for exploring held-out synthetic investor examples, the profile classifier, and the four portfolio construction baselines.
+
+```bash
+pip install -e ".[app]"
+streamlit run demo/app.py
+```
+
+The demo uses the repository's existing research functions. It does not provide live market data, personal financial advice, or live RL training/evaluation. All investor examples are synthetic; see the in-app limitations and the experimental protocol.
+
 ## Optional external-data checks
 
 These checks are separate from the synthetic primary experiments and require internet access and additional dependencies.
