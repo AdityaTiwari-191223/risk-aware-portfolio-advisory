@@ -1,6 +1,6 @@
 # Manuscript-era artifact recovery
 
-This branch restores original manuscript-supporting files from the repository's historical `main` snapshot without changing the manuscript.
+This document records the recovery of manuscript-supporting code and artifacts from the historical `main` snapshot, and distinguishes those historical materials from the corrected submission evidence now documented below.
 
 ## Restored
 - `results/rl_trading/q_table.json`: trained tabular Q-table referenced in the manuscript and demo.
@@ -29,12 +29,12 @@ All restored files were copied from the historical `main` branch, not rewritten 
 6. Run statistical analyses only when the raw observations are available.
 
 ## Manuscript preservation
-The manuscript file is intentionally not included in this code patch and must remain unchanged. Repository changes are being made to close implementation and artifact gaps relative to the manuscript, not to alter manuscript claims.
+The manuscript files are maintained separately from this code repository. The author and anonymised submission copies were revised outside this repository to remove the unsupported 17/25 and p = 0.045 multi-seed claim, report the separately archived corrected CRN result, and use the corrected Table 9 values derived from the committed snapshot. This repository records that alignment; it does not contain the Word manuscripts.
 
 
 ## Manuscript-to-repository reproducibility audit
 
-**Reference:** the original manuscript, *Suitability-aware portfolio advisory with investor profiling, portfolio optimization and constrained reinforcement learning*. This audit documents repository support only. It does not revise, replace, or reinterpret the manuscript.
+**Reference:** the original manuscript, *Suitability-aware portfolio advisory with investor profiling, portfolio optimization and constrained reinforcement learning*. This audit documents repository support and the evidence alignment of the separate submission manuscripts.
 
 ### Reproduction map
 
@@ -84,7 +84,7 @@ The historical check requires the optional market dependency and external price 
 
 1. Original manuscript-era 180-episode RL detail and summary CSVs are absent.
 2. The original multi-seed evidence was not recovered. The submission manuscript therefore reports the separately archived corrected CRN experiment (16/25; mean paired reward difference 0.000475; 95% paired-bootstrap CI 0.000066–0.000869; Holm-adjusted Wilcoxon p = 0.0422), without claiming it reproduces the earlier run.
-3. Original historical monthly asset returns and Table 9 raw return-path inputs are absent.
+3. The original manuscript-era historical return-path input is not recovered. A separate 86-month snapshot (February 2019–March 2026) and average-weight file are committed under `data/historical_snapshot/` and support the corrected Table 9; these do not establish exact reproduction of the earlier raw-data pipeline.
 4. Original investor-level portfolio detail and all statistical input tables are not present in the recovered output layout.
 5. Historical figure-generation inputs are incomplete.
 6. Passing unit tests verifies software tests, not numerical identity with the manuscript.
