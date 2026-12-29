@@ -46,22 +46,27 @@ The manuscript file is intentionally not included in this code patch and must re
 | Portfolio construction, Tables 5–6 | 300 balanced investors; seed 42; four allocators; band-midpoint distance is primary, target-weight distance secondary | `src/portfolio/portfolio_baselines.py` | Allocator restored; original investor-level detail CSVs are not present |
 | Main RL comparison, Table 7 | 700 training episodes; 180 evaluation episodes; 24 steps; five fixed policies plus learned policy; 2.5% risk-free rate | `src/rl/rl_trading_layer.py` | Script restored; default training episodes now aligned to 700; original episode-level detail/summary CSVs are absent |
 | Learned policy, Table 8 | Single trained Q-table and greedy policy choices by profile and market state | `results/rl_trading/q_table.json`; `src/rl/rl_trading_layer.py` | Saved Q-table restored; matching original decision-level log is absent |
-| Historical check, Table 9 | Fixed average weights; VTI, VEA, BND, VNQ, GLD, BTC-USD, SHV; monthly adjusted prices Jan 2019–Apr 2026; no rebalancing | `src/backtest/historical_backtest.py` | Workflow restored; raw monthly return snapshot and historical summary are absent; a fresh yfinance download is not guaranteed to reproduce the same values |
+| Historical check, Table 9 | Fixed average weights; 86 monthly observations from February 2019 to March 2026; no rebalancing | `data/historical_snapshot/monthly_asset_returns.csv` plus committed average portfolio weights | Table 9 was recalculated from the committed snapshot and weights. The archived `results/historical/summary.csv` is a separate legacy output and is not the source of the corrected manuscript values; its original input `data/raw/monthly_returns.csv` is absent. |
 | Statistical tables, Tables 10–12 | Paired investor-level portfolio tests; unpaired 180-episode RL tests; paired monthly historical tests; six-month block bootstrap for Sharpe | `statistical_robustness.py` | Utility restored; original raw investor/episode/monthly inputs are not all present |
 | Figures | Manuscript figures are generated from intermediate experiment outputs | `src/figures/make_publication_figures.py` | Historical generator retained; expected intermediate folders are incomplete |
 
-### RL: manuscript analysis versus supplementary seed analysis
+### RL: corrected multi-seed result used in the submission manuscript
 
-The manuscript's Section 5.2 describes its main RL comparison as an **unpaired** bootstrap and Mann–Whitney U test across 180 evaluation episodes. Section 6.4.1 separately reports 25 independent training runs, with 17/25 wins and nominal Wilcoxon p = 0.045.
+The submission manuscript reports the corrected common-random-numbers (CRN) experiment as its primary multi-seed RL robustness result. The experiment uses 25 training seeds and matched seed-specific simulation randomness across the compared policies. At the seed level, the outcomes are paired.
 
-The newer `src/suitability_advisor/rl/qlearning.py` framework contains supplementary seed-level analyses. The archived `results/rl/legacy_original_*` and `results/rl/crn_corrected_*` files both currently report 16/25 RL reward wins. The CRN version matches investors, regimes and shocks across policies and uses a corrected annualization convention. These are not interchangeable with the manuscript's 180-episode comparison.
+| Quantity | Corrected CRN result |
+|---|---:|
+| Seeds in which RL has higher mean composite reward than Black–Litterman | 16/25 (64%; no ties) |
+| Mean paired reward difference (RL minus Black–Litterman) | 0.000474592 (reported as 0.000475) |
+| 95% paired-bootstrap confidence interval | [0.0000661922, 0.0008687134] (reported as [0.000066, 0.000869]) |
+| Paired Wilcoxon signed-rank p-value | 0.04215020 |
+| Holm-adjusted Wilcoxon p-value across five baseline comparisons | 0.04215020 |
 
-- Do not relabel 16/25 as the manuscript's 17/25.
-- Do not substitute seed-level p-values (0.0667 in the legacy archive; 0.04215 in the CRN archive) for manuscript p = 0.045.
-- Do not substitute corrected CRN Sharpe values for Table 7.
-- Keep CRN and transaction-cost sensitivity experiments as supplementary analyses unless the manuscript is formally revised by its authors.
+The corrected CRN result replaces the earlier unsupported multi-seed claim in the submission manuscript. The earlier claim is not retained as a current result because its original seed-level observations and analysis output were not recovered. The corrected result is not described as a reproduction of that earlier run; it is the separately archived CRN experiment.
 
-The restored historical RL script's default was changed from 800 to 700 training episodes to match the manuscript. Its evaluation remains 180 episodes. This aligns the command default; it does not prove a fresh run will reproduce missing historical outputs exactly.
+The reward difference is small and specific to the composite reward objective. In the same CRN summary, mean cumulative return was 0.0479958 for RL versus 0.0511674 for Black–Litterman, mean annualized Sharpe was −0.0262557 versus −0.0029475, and mean turnover was approximately 0.1646 versus 0.0223. Therefore, the reward result does not establish superior investment performance.
+
+The single-Q-table Table 7 experiment remains separate from the multi-seed CRN analysis. Do not substitute CRN statistics or annualized Sharpe values into the single-run Table 7.
 
 ### Manuscript-era reproduction runner
 
@@ -78,7 +83,7 @@ The historical check requires the optional market dependency and external price 
 ### Remaining exact-reproduction gaps
 
 1. Original manuscript-era 180-episode RL detail and summary CSVs are absent.
-2. The original 25-run seed-level observations supporting 17/25 and p = 0.045 have not been identified. The currently archived 25-seed files give 16/25 under two later configurations.
+2. The original multi-seed evidence was not recovered. The submission manuscript therefore reports the separately archived corrected CRN experiment (16/25; mean paired reward difference 0.000475; 95% paired-bootstrap CI 0.000066–0.000869; Holm-adjusted Wilcoxon p = 0.0422), without claiming it reproduces the earlier run.
 3. Original historical monthly asset returns and Table 9 raw return-path inputs are absent.
 4. Original investor-level portfolio detail and all statistical input tables are not present in the recovered output layout.
 5. Historical figure-generation inputs are incomplete.
@@ -86,9 +91,9 @@ The historical check requires the optional market dependency and external price 
 
 Until those raw observations are recovered or the historical protocols are rerun and reconciled, describe this repository as containing **restored historical code plus archived supplementary results**, not as a fully verified reproduction of every manuscript table.
 
-### Manuscript preservation
+### Submission manuscript alignment
 
-This audit is repository documentation only. The manuscript, its tables, figures, claims, and prose remain untouched.
+The author and anonymised submission manuscripts were updated to report the corrected CRN multi-seed result above. The earlier unsupported multi-seed claim was removed from the submission text. Table 9 was also recalculated from the committed 86-month monthly asset-return snapshot and committed average portfolio weights. The legacy `results/historical/summary.csv` was left unchanged and is not represented as the source of the corrected Table 9.
 
 
 ### Verified local reproduction results (21 December 2026)
@@ -121,3 +126,15 @@ The learned RL policy is close but not numerically identical: manuscript cumulat
 ### Saved Q-table provenance check (21 December 2026)
 
 The restored `results/rl_trading/q_table.json` was checked across the available `main`, `research-reproducibility-upgrade`, and `submission/manuscript-artifact-recovery` branches. Its content is identical across those refs (blob SHA `8b02a61067db24f2e81182c8dc935fc6a7e84309`). The file contains **38 state entries**. The original manuscript's discussion of Table 8 states that only **38 of 81 possible states** were visited during training. This is a meaningful consistency check supporting the saved Q-table as the intended historical artifact, but it does not establish its exact training-run provenance or prove that it generated the Table 7 learned-policy metrics. The Q-table's embedded greedy action choices also cannot by themselves reproduce Table 8's decision-frequency percentages; those require the evaluation trajectory/state visitation counts.
+
+### Historical Table 9 provenance clarification (29 December 2026)
+
+The committed `data/historical_snapshot/monthly_asset_returns.csv` contains 86 monthly observations from February 2019 through March 2026. The corrected manuscript Table 9 was calculated from this snapshot and the committed average portfolio weights. Its reported values are:
+
+| Profile | Best method | CAGR | Sharpe | Maximum drawdown |
+|---|---|---:|---:|---:|
+| Aggressive | Mean-variance | 0.1193 | 0.7709 | 0.2192 |
+| Balanced | Risk parity | 0.1048 | 0.7321 | 0.1814 |
+| Conservative | Risk parity | 0.0691 | 0.6702 | 0.1218 |
+
+The archived `results/historical/summary.csv` contains a different set of values and was generated from an earlier pipeline input, `data/raw/monthly_returns.csv`, which is not present in the committed repository. That legacy file has not been overwritten. It must not be cited as the reproducible source of the corrected Table 9 values. The manuscript note specifies the committed snapshot, average weights, volatility convention and positive drawdown-magnitude convention used for the corrected table.
