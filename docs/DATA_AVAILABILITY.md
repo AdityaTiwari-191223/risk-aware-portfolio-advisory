@@ -12,13 +12,13 @@ The target used in the real-data check is a portfolio-based proxy (share of risk
 
 ## Historical market data
 
-The optional historical-return workflow retrieves monthly market data using the market-data dependency. The raw monthly-return file is not bundled. Record the retrieval date, tickers or instruments, date range, adjustments and any missing-data handling when reproducing this check.
+The optional historical-return workflow retrieves monthly market data using the market-data dependency. Its original downloaded raw input is not bundled. A separate, committed 86-observation monthly return snapshot and average-weight file are available under `data/historical_snapshot/` for the corrected manuscript Table 9. Record the retrieval date, tickers or instruments, date range, adjustments and missing-data handling when reproducing any fresh provider download.
 
 ## Historical return snapshot and Table 9
 
 The repository includes `data/historical_snapshot/monthly_asset_returns.csv`, an 86-observation monthly asset-return snapshot covering February 2019 through March 2026. The corrected manuscript Table 9 is calculated from this committed snapshot and the committed average portfolio weights. It is a fixed-weight return-path check, not a rebalanced or cost-adjusted backtest.
 
-The legacy `results/historical/summary.csv` is retained unchanged. Its original pipeline input, `data/raw/monthly_returns.csv`, is not present in the committed repository, so that legacy summary is not independently reproducible from the current committed inputs and is not the source of the corrected Table 9 values.
+The legacy `results/historical/summary.csv` is retained unchanged. Its original pipeline input, `data/raw/monthly_returns.csv`, is not present in the committed repository, so that legacy summary is not independently reproducible from the current committed inputs and is not the source of the corrected Table 9 values. The committed snapshot is a separate evidence source and must not be described as the missing original input.
 
 ## Archived outputs
 
