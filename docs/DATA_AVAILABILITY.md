@@ -14,6 +14,12 @@ The target used in the real-data check is a portfolio-based proxy (share of risk
 
 The optional historical-return workflow retrieves monthly market data using the market-data dependency. The raw monthly-return file is not bundled. Record the retrieval date, tickers or instruments, date range, adjustments and any missing-data handling when reproducing this check.
 
+## Historical return snapshot and Table 9
+
+The repository includes `data/historical_snapshot/monthly_asset_returns.csv`, an 86-observation monthly asset-return snapshot covering February 2019 through March 2026. The corrected manuscript Table 9 is calculated from this committed snapshot and the committed average portfolio weights. It is a fixed-weight return-path check, not a rebalanced or cost-adjusted backtest.
+
+The legacy `results/historical/summary.csv` is retained unchanged. Its original pipeline input, `data/raw/monthly_returns.csv`, is not present in the committed repository, so that legacy summary is not independently reproducible from the current committed inputs and is not the source of the corrected Table 9 values.
+
 ## Archived outputs
 
 Experiment tables currently stored under `results/` are included as archived outputs. They are not raw source datasets. A fresh full regeneration of all archived tables has not been independently verified as part of this repository cleanup.
