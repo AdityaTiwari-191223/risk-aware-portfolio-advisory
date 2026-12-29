@@ -1,4 +1,4 @@
-# Final submission-readiness audit
+# Repository release-readiness audit
 
 **Audit date:** 30 December 2026  
 **Branch:** `main` (PR #6 merged)  
@@ -6,9 +6,9 @@
 
 ## Executive decision
 
-**Repository software package: CI-verified. Manuscript/submission package: not yet certified ready for journal upload.**
+**Repository software package: CI-verified; versioned archival release still pending. The manuscript is intentionally out of scope and is not included in this code repository.**
 
-This document is the current consolidated readiness record. Where earlier audit text conflicts with the current evidence, use the current evidence mapping in `MANUSCRIPT_ARTIFACT_RECOVERY.md` and the explicit limitations below. A green CI run does not establish scientific reproduction or journal compliance.
+This document assesses only the code, data/evidence artifacts, documentation, tests, demo, and release packaging in this repository. The manuscript, title page, cover letter, and journal upload files are maintained and submitted separately; they are not expected in this repository. Where earlier audit text conflicts with current evidence, use `MANUSCRIPT_ARTIFACT_RECOVERY.md` for research traceability. A green CI run does not establish full scientific reproduction.
 
 ## 1. Repository and CI
 
@@ -52,40 +52,28 @@ For evaluation-only, RL has higher reward in 2/10 seeds; mean paired reward diff
 
 **Required manuscript action:** replace the older single-seed Section 6.4.2 narrative and Figure 14 only if the authors select these 10-seed experiments as the manuscript's transaction-cost analysis. Figure 14 should then show (a) paired reward differences and 95% paired-bootstrap intervals for the two settings, (b) mean cumulative return, and (c) mean turnover. Keep the 10-seed experiment separate from Table 7 and Table 7A. The source files are `cost50_eval_only_summary.csv`, `cost50_eval_only_tests.csv`, `cost50_retrained_summary.csv`, `cost50_retrained_tests.csv`, and their two per-seed CSV files.
 
-## 5. Remaining submission blockers
+## 5. Repository release checklist
 
-The latest accessible files in the Library include an anonymised manuscript and a title page with the following unresolved issues. They require actual source-document revision or author confirmation; this repository cannot resolve them by documentation alone.
+The following are repository-release tasks, not manuscript-upload requirements:
 
-1. **Authoritative manuscript version:** confirm the exact latest author manuscript and matching anonymised copy. A file named `Suitability_Aware_Portfolio_Advisory_CORRECTED_FINAL_REVIEW.docx` is referenced in older audit notes but was not available in the accessible Library results during this audit. Do not treat an older file as final without confirming version identity.
-2. **Historical Table 9:** ensure the actual upload candidate contains the corrected snapshot-derived values above, not the legacy `summary.csv` values.
-3. **RL transaction-cost sensitivity:** reconcile Section 6.4.2 and Figure 14 with the selected experiment and its source files. The accessible older manuscript narrative describes a single-seed slippage analysis; repository outputs also include separate 10-seed cost-50-basis-point evaluation-only and retrained experiments. Do not silently substitute one for the other.
-4. **Statistical hierarchy:** distinguish episode-level exploratory comparisons from the paired 25-seed CRN inference, and identify the experimental unit for each test.
-5. **Profiling Table 3 note:** reconcile the statement about holdout use with the archived model-comparison workflow, which reports holdout metrics for all candidate models.
-6. **Double anonymisation:** the accessible anonymised DOCX has an author-identifying running header ("A. Tiwari and V. M. Karare") and identifying `lastModifiedBy` metadata. Remove names/initials from headers and footers and scrub DOCX properties, comments and custom properties. Inspect figure text and supplementary files too.
-7. **References:** the accessible manuscript uses numbered bracket citations and a numbered bibliography. The journal's author instructions require APA author–date citations and an alphabetically ordered reference list. Full metadata/DOI verification of all references remains outstanding.
-8. **Figures:** Figure 1 is only 511 × 523 px. Regenerate diagrams/charts from source as vector PDF/EPS or at appropriate publication resolution; do not merely upscale. Verify all 16 figure files, captions, callouts and final-size legibility.
-9. **Title page and declarations:** placeholders remain for the full institutional postal address, corresponding-author confirmation, acknowledgements, funding and generative-AI disclosure. Both authors must confirm these factual statements, plus author order, CRediT roles, competing interests and email addresses.
-10. **Data statement/deposit:** confirm the final public GitHub/Zenodo version and DOI, and ensure the deposited materials correspond exactly to the final manuscript and figures.
-11. **Demo claim:** the repository now includes a local Streamlit synthetic-data walkthrough at `demo/app.py`. It is not a deployed public website, does not provide live market data, and does not run/evaluate RL live. Any manuscript claim must be qualified to match these limits or removed.
+- [x] Merge the cleanup and demo changes into `main`.
+- [x] Keep a clear project description, research-only disclaimer, installation instructions, experiment commands, and demo instructions in the README.
+- [x] Keep citation metadata (`CITATION.cff`), licence, tests, CI workflow, source, scripts, documentation, and research result evidence in the repository.
+- [x] Preserve the archived historical and RL evidence, and document the limitations of reproduction.
+- [x] Remove byte-identical duplicate cost-50 CSV copies and unused empty-directory placeholders without deleting canonical evidence.
+- [x] Add a local synthetic-data Streamlit demo with a CI smoke test.
+- [ ] Create a versioned GitHub release and verify its source archive against the intended release commit.
+- [ ] Optionally deposit the exact release archive in Zenodo and add the DOI only after the deposit exists.
+- [ ] Re-run CI on the final release commit and record the release tag and commit in the README.
 
-## 6. Repository release gate
+A GitHub repository URL is useful for source access but is not itself a versioned archival DOI. Do not invent or imply a DOI before a deposit has been created.
 
-The software repository has a passing CI matrix and a local demo, but the following release tasks remain before calling the repository itself final:
-- [x] merge PR #6 after CI passed;
-- create a versioned GitHub release and archive the exact release source (and optionally deposit it in Zenodo for a DOI);
-- confirm the release archive contains the citation metadata, licence, README, docs, scripts, source, tests, demo and committed result evidence;
-- verify the final release tag and archive against the exact commit used in the manuscript's data/code availability statement.
+## 6. Scope boundary
 
-A GitHub repository URL alone is not a versioned archival DOI. Do not invent or imply a DOI before a deposit has been created.
+The paper is not part of this repository and should not be added. The manuscript, title page, figures intended for journal upload, cover letter, and other journal-specific submission documents should be submitted separately through the journal's submission system. This repository should contain only the software and research artifacts needed to understand, cite, and reproduce the work, subject to the documented data-availability restrictions.
 
-## 7. Manuscript submission gate
+The numerical evidence notes in Sections 2–4 remain because they explain what the committed result files support and where reproduction is partial. They are research traceability documentation, not a request to upload the paper into GitHub.
 
-Do not label the full ESWA manuscript package submission-ready until:
-- one authoritative author manuscript and one matching anonymised manuscript are identified;
-- all manuscript results and figures are reconciled to the repository evidence above;
-- anonymisation and APA reference conversion are complete;
-- publication-quality separate figure files are supplied;
-- all title-page declarations and data links are confirmed by the authors; and
-- the final ZIP is rebuilt and checked against the exact files intended for upload.
+## 7. Repository readiness decision
 
-Preserve original manuscripts and archived results. Record corrections as new versions; do not overwrite historical evidence or silently replace unsupported claims.
+The repository is a cleaned, CI-verified research codebase with a local synthetic-data demo. It is not yet a fully archived versioned release until the release checklist above is completed. Do not describe it as fully reproducible for every experiment: the full regeneration of all archived experiments has not been established, and the limitations in Sections 2–4 must remain visible.
