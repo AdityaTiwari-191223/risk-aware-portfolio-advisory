@@ -1,8 +1,8 @@
 # Final submission-readiness audit
 
-**Audit date:** 29 December 2026  
-**Branch:** `main`  
-**Audited commit:** `d4cca130d14a5722ea27b148f35eec4077428d80`
+**Audit date:** 30 December 2026  
+**Branch:** `cleanup/repository-hygiene` (PR #6; pending merge)  
+**Audited commit:** `a0f0a406b9104e8ba559d99ac6eaaa06739327b6`
 
 ## Executive decision
 
@@ -12,11 +12,7 @@ This document is the current consolidated readiness record. Where earlier audit 
 
 ## 1. Repository and CI
 
-GitHub Actions run 52547286951 completed successfully on the audited commit. Both matrix jobs passed:
-- Python 3.10: dependency installation and `python -m pytest -q`.
-- Python 3.12: dependency installation and `python -m pytest -q`.
-
-The declared support range is Python 3.10–3.12. This verifies the automated test suite only; it does not rerun every experiment or validate every manuscript number.
+The cleanup branch CI completed successfully on commit `a0f0a406b9104e8ba559d99ac6eaaa06739327b6`. The Python 3.10 and 3.12 matrix jobs passed, including the Streamlit demo smoke test; the transaction-cost figure-generation job also passed. The declared support range is Python 3.10–3.12. This verifies installation, automated tests and figure generation only; it does not rerun every experiment or validate every manuscript number.
 
 ## 2. Historical Table 9
 
@@ -70,11 +66,21 @@ The latest accessible files in the Library include an anonymised manuscript and 
 8. **Figures:** Figure 1 is only 511 × 523 px. Regenerate diagrams/charts from source as vector PDF/EPS or at appropriate publication resolution; do not merely upscale. Verify all 16 figure files, captions, callouts and final-size legibility.
 9. **Title page and declarations:** placeholders remain for the full institutional postal address, corresponding-author confirmation, acknowledgements, funding and generative-AI disclosure. Both authors must confirm these factual statements, plus author order, CRediT roles, competing interests and email addresses.
 10. **Data statement/deposit:** confirm the final public GitHub/Zenodo version and DOI, and ensure the deposited materials correspond exactly to the final manuscript and figures.
-11. **Demo claim:** verify that any browser-demo claim in the manuscript points to a live, matching version; otherwise remove or qualify it because the current repository's supported interface is the command-line pipeline.
+11. **Demo claim:** the repository now includes a local Streamlit synthetic-data walkthrough at `demo/app.py`. It is not a deployed public website, does not provide live market data, and does not run/evaluate RL live. Any manuscript claim must be qualified to match these limits or removed.
 
-## 6. Submission gate
+## 6. Repository release gate
 
-Do not label the full ESWA package submission-ready until:
+The software repository has a passing CI matrix and a local demo, but the following release tasks remain before calling the repository itself final:
+- merge PR #6 after the final diff review;
+- create a versioned GitHub release and archive the exact release source (and optionally deposit it in Zenodo for a DOI);
+- confirm the release archive contains the citation metadata, licence, README, docs, scripts, source, tests, demo and committed result evidence;
+- verify the final release tag and archive against the exact commit used in the manuscript's data/code availability statement.
+
+A GitHub repository URL alone is not a versioned archival DOI. Do not invent or imply a DOI before a deposit has been created.
+
+## 7. Manuscript submission gate
+
+Do not label the full ESWA manuscript package submission-ready until:
 - one authoritative author manuscript and one matching anonymised manuscript are identified;
 - all manuscript results and figures are reconciled to the repository evidence above;
 - anonymisation and APA reference conversion are complete;
