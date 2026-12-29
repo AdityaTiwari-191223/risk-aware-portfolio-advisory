@@ -25,7 +25,7 @@ Install the `market` extra for the historical download: `pip install -e ".[dev,m
 
 ## What has been validated for this package
 
-- The cleanup branch CI matrix passed on Python 3.10 and Python 3.12, including the Streamlit demo smoke test.
+- The merged release-preparation change passed the CI matrix on Python 3.10 and Python 3.12, including the Streamlit demo smoke test.
 - The CI workflow also regenerated the Figure 14 PNG and PDF successfully.
 - The Streamlit demo can be started locally with `pip install -e ".[app]"` followed by `streamlit run demo/app.py`; the automated test checks that its core sections render.
 - Archived experiment CSV/JSON outputs are included for inspection.
