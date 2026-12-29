@@ -25,8 +25,9 @@ Install the `market` extra for the historical download: `pip install -e ".[dev,m
 
 ## What has been validated for this package
 
-- The 16 unit tests pass in the local validation environment.
-- The package installs using the `pyproject.toml` src-layout configuration.
+- GitHub Actions run 52546291116 completed successfully on the `main` commit after PR #5 was merged.
+- The CI matrix installed the package and passed `python -m pytest -q` on Python 3.10 and Python 3.12.
 - Archived experiment CSV/JSON outputs are included for inspection.
+- The corrected Table 9 evidence uses the committed 86-observation monthly return snapshot and committed average portfolio weights under `data/historical_snapshot/`.
 
-The full multi-seed RL suite and the optional external-data downloads were not rerun as part of this cleanup. Do not claim that every archived output was freshly regenerated from a clean environment. The historical check uses fixed weights, without rebalancing or transaction costs, and its risk limits are illustrative.
+The CI run validates installation and unit tests; it does not regenerate every archived experiment or independently reproduce all manuscript tables. The original manuscript-era monthly return input is not available. The corrected Table 9 is a separate fixed-weight return-path calculation, without rebalancing or transaction costs; its risk limits are illustrative. Optional external-data downloads and the full multi-seed RL experiment are not part of the CI test run.
