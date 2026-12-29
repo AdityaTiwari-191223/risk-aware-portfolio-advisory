@@ -138,3 +138,23 @@ The committed `data/historical_snapshot/monthly_asset_returns.csv` contains 86 m
 | Conservative | Risk parity | 0.0691 | 0.6702 | 0.1218 |
 
 The archived `results/historical/summary.csv` contains a different set of values and was generated from an earlier pipeline input, `data/raw/monthly_returns.csv`, which is not present in the committed repository. That legacy file has not been overwritten. It must not be cited as the reproducible source of the corrected Table 9 values. The manuscript note specifies the committed snapshot, average weights, volatility convention and positive drawdown-magnitude convention used for the corrected table.
+
+## Final manuscript-to-repository consistency check (29 December 2026)
+
+The reconciled author and anonymised manuscript copies were checked against the committed files on `main`. The three evidence tracks below are intentionally separate:
+
+### Table 7 — archived single-policy evaluation
+
+The manuscript's Table 7 reports the saved single-policy evaluation (180 evaluation episodes): RL cumulative return 0.0535, Sharpe 0.4998, and average composite reward 0.0304. The archived Q-table is present at `results/rl_trading/q_table.json`. However, the original Table 7 episode-level detail/summary output is not present in the current repository. The Q-table is an archived model artifact, not by itself a complete episode-level result record. Therefore Table 7 is retained as the archived single-policy result, but it must not be described as fully independently regenerated from the current repository.
+
+### Table 7A — corrected 25-seed CRN robustness result
+
+The manuscript's Table 7A matches `results/rl/crn_corrected_per_seed.csv`, `crn_corrected_summary.csv`, and `crn_corrected_tests.csv`: 16/25 seed wins; mean paired reward difference 0.0004745919864; 95% paired-bootstrap CI [0.0000661922, 0.0008687134]; paired Wilcoxon p=0.0421502; Holm-adjusted p=0.0421502. The seed-averaged cumulative return (0.047996 vs 0.051167), Sharpe (-0.026256 vs -0.002947), and turnover (0.164631 vs 0.022306) are descriptive and do not support a claim of superior investment performance. The old 17/25 and p=0.045 claim is not the result reported by the corrected manuscript.
+
+### Table 9 — corrected historical return-path result
+
+The 86-row snapshot `data/historical_snapshot/monthly_asset_returns.csv` (February 2019–March 2026) and `average_weights_by_profile.csv` reproduce the corrected Table 9 values and the best-method rankings. The independently recalculated figures match `results/historical/author_supplied_best_by_profile.csv` at the manuscript's reported precision: aggressive/mean-variance (CAGR 0.1193, Sharpe 0.7709, drawdown magnitude 0.2192); balanced/risk parity (0.1048, 0.7321, 0.1814); conservative/risk parity (0.0691, 0.6702, 0.1218). Sharpe uses population standard deviation for this corrected table; drawdown is shown as a positive loss magnitude. The legacy `results/historical/summary.csv` remains a separate historical artifact and is not the source of these Table 9 values.
+
+The snapshot metadata distinguishes the underlying price-download window (January 2019 through the exclusive April 2026 boundary) from the 86 monthly return observations (February 2019 through March 2026). This prevents the download dates from being mistaken for the return-observation dates.
+
+**Consistency verdict:** Table 9 and Table 7A are numerically aligned with committed evidence. Table 7 is clearly distinguished as the archived single-policy result, but its original episode-level output is not fully archived for independent regeneration. Do not merge Table 7 and Table 7A, and do not claim that the CRN experiment reproduces the old single-policy result.
