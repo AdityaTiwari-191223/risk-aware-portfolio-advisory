@@ -8,7 +8,11 @@
     "Crypto": "BTC-USD",
     "Cash": "SHV"
   },
-  "start_date": "2019-01-01",
-  "end_date": "2026-04-01",
-  "frequency": "monthly"
+  "price_download_start": "2019-01-01",
+  "price_download_end_exclusive": "2026-04-01",
+  "return_observation_start": "2019-02-01",
+  "return_observation_end": "2026-03-01",
+  "return_observations": 86,
+  "frequency": "monthly",
+  "note": "The price-download window is distinct from the monthly return-observation window; the first price change produces the February 2019 return."
 }
