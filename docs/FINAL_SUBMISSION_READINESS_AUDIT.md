@@ -1,8 +1,8 @@
 # Final submission-readiness audit
 
 **Audit date:** 30 December 2026  
-**Branch:** `cleanup/repository-hygiene` (PR #6; pending merge)  
-**Audited commit:** `a0f0a406b9104e8ba559d99ac6eaaa06739327b6`
+**Branch:** `main` (PR #6 merged)  
+**Release-preparation commit:** `936e3541cff1ebff715d644e25e3f70ddbc33884`
 
 ## Executive decision
 
@@ -12,7 +12,7 @@ This document is the current consolidated readiness record. Where earlier audit 
 
 ## 1. Repository and CI
 
-The cleanup branch CI completed successfully on commit `a0f0a406b9104e8ba559d99ac6eaaa06739327b6`. The Python 3.10 and 3.12 matrix jobs passed, including the Streamlit demo smoke test; the transaction-cost figure-generation job also passed. The declared support range is Python 3.10–3.12. This verifies installation, automated tests and figure generation only; it does not rerun every experiment or validate every manuscript number.
+GitHub Actions completed successfully on the merged release-preparation commit `936e3541cff1ebff715d644e25e3f70ddbc33884`. The Python 3.10 and 3.12 matrix jobs passed, including the Streamlit demo smoke test; the transaction-cost figure-generation job also passed. The declared support range is Python 3.10–3.12. This verifies installation, automated tests and figure generation only; it does not rerun every experiment or validate every manuscript number.
 
 ## 2. Historical Table 9
 
@@ -71,7 +71,7 @@ The latest accessible files in the Library include an anonymised manuscript and 
 ## 6. Repository release gate
 
 The software repository has a passing CI matrix and a local demo, but the following release tasks remain before calling the repository itself final:
-- merge PR #6 after the final diff review;
+- [x] merge PR #6 after CI passed;
 - create a versioned GitHub release and archive the exact release source (and optionally deposit it in Zenodo for a DOI);
 - confirm the release archive contains the citation metadata, licence, README, docs, scripts, source, tests, demo and committed result evidence;
 - verify the final release tag and archive against the exact commit used in the manuscript's data/code availability statement.
