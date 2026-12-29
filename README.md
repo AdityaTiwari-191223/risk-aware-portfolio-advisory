@@ -88,7 +88,7 @@ These caveats are part of the research result, not implementation details to be 
 
 ## Reproducibility and current validation
 
-- GitHub Actions: **passed** on Python 3.10 and 3.12 for the current `main` commit.
+- GitHub Actions on the cleanup branch: **passed** on Python 3.10 and 3.12, including the demo smoke test and Figure 14 generation. PR #6 is pending merge.
 - Local validation previously reported **16 passed** (`PYTHONPATH=src python -m pytest -q`).
 - Archived experiment outputs are included; a fresh full regeneration of every experiment has not been claimed as part of this package validation.
 - A local Streamlit research walkthrough is available at `demo/app.py`; it uses synthetic examples and the current installable package. It does not provide live market data, personal financial advice, or live RL evaluation.
