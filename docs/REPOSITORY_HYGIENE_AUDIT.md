@@ -50,8 +50,8 @@ The demo must not imply live market connectivity, validated real-world investmen
 - [x] Added the Streamlit demo and AppTest smoke test.
 - [x] Updated README setup instructions and research-only limitations.
 - [x] CI passed on Python 3.10 and 3.12, including the Streamlit smoke test; the transaction-cost figure job also passed.
-- [ ] Review the complete PR diff and complete manuscript-to-repository consistency audit before merging.
+- [x] Review and merge the cleanup PR after CI passed.
 
 ## Current status
 
-This is a bounded first cleanup, not a declaration of journal-submission readiness. The branch preserves historical result evidence, the archived Q-table, the legacy prototype, and older modules still required by the manuscript-reproduction script. A broader removal or migration of these components requires separate reproduction work.
+This is a bounded repository cleanup, not a claim that every archived experiment has been regenerated or that a versioned archival release has been published. The manuscript is intentionally maintained and submitted separately; it is not expected in this repository. The branch preserves historical result evidence, the archived Q-table, the legacy prototype, and older modules still required by the manuscript-reproduction script. A broader removal or migration of these components requires separate reproduction work.
