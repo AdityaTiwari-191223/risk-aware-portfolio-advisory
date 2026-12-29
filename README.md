@@ -70,7 +70,7 @@ The real-data profiling check uses the Survey of Consumer Finances (SCF). The hi
 
 ## Selected findings and interpretation
 
-The archived results show that conclusions depend on the suitability metric and experimental assumptions. The RL policy's average-reward advantage over Black–Litterman is small and borderline under the common-random-number protocol; it is sensitive to reward design and transaction-cost assumptions. The state-coverage analysis also shows limited coverage of the discretized state space. Correctly annualized Sharpe ratios are near zero or slightly negative in the corrected protocol.
+The archived results show that conclusions depend on the suitability metric and experimental assumptions. The corrected 25-seed common-random-number (CRN) experiment reports higher mean composite reward for RL than Black–Litterman in 16/25 seeds (mean paired difference 0.000475; 95% paired-bootstrap CI 0.000066–0.000869; Holm-adjusted Wilcoxon p = 0.0422). This is a small reward-specific difference: RL's seed-averaged cumulative return and Sharpe ratio are lower than Black–Litterman's, and RL has materially higher turnover. The result is sensitive to reward design and transaction-cost assumptions. The state-coverage analysis also shows limited coverage of the discretized state space. Correctly annualized Sharpe ratios are near zero or slightly negative in the corrected protocol.
 
 These caveats are part of the research result, not implementation details to be hidden. Consult [`results/SUMMARY.md`](results/SUMMARY.md) for the archived numerical tables and [Experimental protocol](docs/EXPERIMENTAL_PROTOCOL.md) for interpretation boundaries.
 
