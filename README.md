@@ -39,6 +39,17 @@ python scripts/make_report.py
 
 The RL experiments are computationally heavier. The main protocols use 25 seeds; sensitivity variants use fewer seeds to control runtime. Generated tables are written under `results/`.
 
+## Interactive research demo
+
+A local Streamlit walkthrough is available for exploring held-out synthetic investor examples, the profile classifier, and the four portfolio construction baselines.
+
+```bash
+pip install -e ".[app]"
+streamlit run demo/app.py
+```
+
+The demo uses the repository's existing research functions. It does not provide live market data, personal financial advice, or live RL training/evaluation. All investor examples are synthetic; see the in-app limitations and the experimental protocol.
+
 ## Optional external-data checks
 
 These checks are separate from the synthetic primary experiments and require internet access and additional dependencies.
@@ -55,6 +66,7 @@ The real-data profiling check uses the Survey of Consumer Finances (SCF). The hi
 
 ```text
 .
+├── demo/                       Streamlit synthetic research walkthrough
 ├── docs/                       Architecture, protocol, data and reproducibility notes
 ├── results/                    Archived experiment tables and summary
 ├── scripts/                    Reproducible experiment entry points
@@ -76,10 +88,10 @@ These caveats are part of the research result, not implementation details to be 
 
 ## Reproducibility and current validation
 
-- GitHub Actions: **passed** on Python 3.10 and 3.12 for the current `main` commit.
+- GitHub Actions on the cleanup branch: **passed** on Python 3.10 and 3.12, including the demo smoke test and Figure 14 generation. PR #6 is pending merge.
 - Local validation previously reported **16 passed** (`PYTHONPATH=src python -m pytest -q`).
 - Archived experiment outputs are included; a fresh full regeneration of every experiment has not been claimed as part of this package validation.
-- The early Streamlit demo and obsolete root-level dependency file were removed because they imported the superseded code layout. The current supported interface is the reproducible command-line research pipeline.
+- A local Streamlit research walkthrough is available at `demo/app.py`; it uses synthetic examples and the current installable package. It does not provide live market data, personal financial advice, or live RL evaluation.
 - External SCF and historical-market downloads require separate retrieval and are not bundled.
 
 See [Reproducibility](docs/REPRODUCIBILITY.md) for exact commands and known gaps. The consolidated journal-upload gate and remaining author/manuscript blockers are listed in [Final submission-readiness audit](docs/FINAL_SUBMISSION_READINESS_AUDIT.md). The manuscript-specific artifact mapping, corrected 25-seed CRN result, and historical Table 9 provenance are documented in [Manuscript artifact recovery](docs/MANUSCRIPT_ARTIFACT_RECOVERY.md). The separate ten-seed 50-bp RL evaluation-only and retrained experiments are documented in [RL transaction-cost sensitivity](docs/RL_TRANSACTION_COST_SENSITIVITY.md). The legacy historical summary is not the source of the corrected manuscript Table 9.
