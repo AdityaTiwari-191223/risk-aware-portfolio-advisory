@@ -82,7 +82,7 @@ These caveats are part of the research result, not implementation details to be 
 - The early Streamlit demo and obsolete root-level dependency file were removed because they imported the superseded code layout. The current supported interface is the reproducible command-line research pipeline.
 - External SCF and historical-market downloads require separate retrieval and are not bundled.
 
-See [Reproducibility](docs/REPRODUCIBILITY.md) for exact commands and known gaps. The consolidated journal-upload gate and remaining author/manuscript blockers are listed in [Final submission-readiness audit](docs/FINAL_SUBMISSION_READINESS_AUDIT.md). The manuscript-specific artifact mapping, corrected 25-seed CRN result, and historical Table 9 provenance are documented in [Manuscript artifact recovery](docs/MANUSCRIPT_ARTIFACT_RECOVERY.md). The legacy historical summary is not the source of the corrected manuscript Table 9.
+See [Reproducibility](docs/REPRODUCIBILITY.md) for exact commands and known gaps. The consolidated journal-upload gate and remaining author/manuscript blockers are listed in [Final submission-readiness audit](docs/FINAL_SUBMISSION_READINESS_AUDIT.md). The manuscript-specific artifact mapping, corrected 25-seed CRN result, and historical Table 9 provenance are documented in [Manuscript artifact recovery](docs/MANUSCRIPT_ARTIFACT_RECOVERY.md). The separate ten-seed 50-bp RL evaluation-only and retrained experiments are documented in [RL transaction-cost sensitivity](docs/RL_TRANSACTION_COST_SENSITIVITY.md). The legacy historical summary is not the source of the corrected manuscript Table 9.
 
 ## Citation and licence
 
