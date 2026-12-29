@@ -1,5 +1,7 @@
 name: tests
 on: [push, pull_request]
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -23,6 +25,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .
       - run: python scripts/plot_cost50_sensitivity.py
+      - name: Commit generated Figure 14 files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Add generated Figure 14 transaction-cost sensitivity figures"
+          file_pattern: results/figures/figure14_cost50_sensitivity.png results/figures/figure14_cost50_sensitivity.pdf
       - uses: actions/upload-artifact@v4
         with:
           name: figure14-cost50-sensitivity
