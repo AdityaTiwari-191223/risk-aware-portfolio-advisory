@@ -1,5 +1,8 @@
 # Manuscript-to-Code Reproducibility Audit
 
+> **Supersession note (29 December 2026):** This file preserves earlier audit history, including the now-superseded investigation of the manuscript's original 17/25 and p=0.045 claim. For the current corrected submission evidence, use the final three-way distinction in [Manuscript artifact recovery](MANUSCRIPT_ARTIFACT_RECOVERY.md): Table 7 is the archived single-policy evaluation; Table 7A is the corrected 25-seed CRN result; Table 9 is the fixed-weight historical result recalculated from the committed 86-month snapshot and average weights. The original 17/25 and p=0.045 figures are not current verified results.
+
+
 **Scope:** Audit of the supplied manuscript against code and archived result artifacts present on `main`. The original manuscript was preserved byte-for-byte. A separately corrected and cross-checked working copy was prepared on 28 December 2026 (see Section 13).
 
 **Overall assessment: PARTIAL REPRODUCIBILITY WITH MATERIAL DISCREPANCIES.** The repository contains more archived experiment outputs than a prior audit recorded. However, archived CSVs are not the same as independent regeneration from original raw inputs and protocols.
