@@ -71,6 +71,7 @@ The real-data profiling check uses the Survey of Consumer Finances (SCF). The hi
 ├── results/                    Archived experiment tables and summary
 ├── scripts/                    Reproducible experiment entry points
 ├── src/suitability_advisor/     Installable research package
+├── src/{backtest,data_generation,figures,portfolio,profiling,rl}/  Manuscript-era compatibility modules
 ├── legacy/                     Preserved early prototype (not used)
 ├── tests/                      Unit tests
 ├── .github/workflows/ci.yml    Continuous integration
